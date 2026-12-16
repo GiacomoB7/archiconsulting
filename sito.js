@@ -107,7 +107,7 @@
       pezzi: campoPezzi.value || '-',
       pagina: location.href
     };
-    fetch('https://formsubmit.co/ajax/f6b6f8b02a378b7c03226339f7f47d76', {
+    fetch('https://formsubmit.co/ajax/info@archiconsulting.it', {
       method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(dati)
     }).then(function (r) { return r.json().then(function (j) { return r.ok && String(j.success) !== 'false'; }, function () { return r.ok; }); })
       .catch(function () { return false; })
