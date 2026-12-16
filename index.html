@@ -1,2532 +1,347 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <script data-goatcounter="https://archiconsulting.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#141416" />
-<title>Archiconsulting — Il tuo personal brand, trasformato in clienti. Con l'IA.</title>
-<meta name="description" content="Costruiamo il personal brand dei professionisti e lo trasformiamo in clienti: contenuti scritti dall'IA con la tua voce, strategia settimanale, pubblicità gestita da noi. Affiancamento di 6 mesi." />
-
-<!--
-  Landing aggiornata al 02/07/2026.
-  - Servizio principale: Affiancamento Personal Brand AI (+ Consulting.AI e Gestione Campagne)
-  - NIENTE prezzi sul sito: investimento definito in call
-  - CTA = modulo a step (nicchia, profilo avviato, da quanto, contatti)
-  - Invio modulo: FormSubmit -> info@archiconsulting.it
-    ATTENZIONE: al primo invio dal sito online FormSubmit manda una mail di
-    attivazione a info@archiconsulting.it. Va cliccata una volta sola.
--->
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-  /* ===== FUTURA (locale) ===== */
-  @font-face {
-    font-family: 'Futura';
-    src: url('fonts/Futura-Medium.ttf') format('truetype');
-    font-weight: 400 500;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'Futura';
-    src: url('fonts/Futura-Bold.ttf') format('truetype');
-    font-weight: 600 800;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  :root {
-    --bg: #141416;          /* sfondo scuro (scelta di Giacomo 05/07) */
-    --bg-2: #1B1B1F;        /* bande */
-    --bg-3: #232328;        /* tile */
-    --bg-card: #1C1C21;     /* card */
-    --ink: #0E0E11;         /* bande più scure + testo su giallo */
-    --primary: #F2F1ED;     /* testo principale chiaro */
-    --accent: #E8B843;      /* giallo brand — NON cambiare */
-    --accent-hover: #F0C659;
-    --accent-soft: rgba(232, 184, 67, 0.14);
-    --accent-ink: #E8B843;  /* su fondo scuro il giallo è già leggibile */
-    --text: #8E8E96;
-    --text-strong: #C2C2C9;
-    --border: rgba(242, 241, 237, 0.09);
-    --border-strong: rgba(242, 241, 237, 0.16);
-    --max: 1320px;
-    --pad: 40px;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Futura', 'Jost', -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--primary);
-    line-height: 1.55;
-    font-weight: 500;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  ::selection { background: var(--accent); color: var(--ink); }
-
-  .container {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 0 var(--pad);
-  }
-
-  a { color: inherit; }
-
-  /* ===== NAV ===== */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 22px 0;
-    transition: background 0.3s, padding 0.3s, border 0.3s;
-    border-bottom: 1px solid transparent;
-  }
-  nav.scrolled {
-    background: rgba(20, 20, 23, 0.88);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  nav .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .logo {
-    font-family: 'Futura', 'Jost', sans-serif;
-    font-weight: 700;
-    font-size: 16px;
-    letter-spacing: 4px;
-    color: var(--primary);
-    text-decoration: none;
-  }
-  .logo .dot { color: var(--accent); }
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-    align-items: center;
-  }
-  .nav-links a {
-    color: var(--text-strong);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.3px;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--primary); }
-  .nav-links a.cta-nav {
-    background: var(--accent);
-    color: var(--ink);
-    padding: 11px 22px;
-    border-radius: 999px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-  }
-  .nav-links a.cta-nav:hover {
-    background: var(--accent-hover);
-    transform: translateY(-1px);
-  }
-  .menu-toggle {
-    display: none; background: none; border: none;
-    color: var(--primary); font-size: 26px; cursor: pointer;
-    line-height: 1;
-  }
-
-  /* ===== BUTTONS ===== */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 18px 32px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 15px;
-    letter-spacing: 0.5px;
-    text-decoration: none;
-    transition: all 0.25s;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-    line-height: 1;
-  }
-  .btn-primary {
-    background: var(--accent);
-    color: var(--ink);
-  }
-  .btn-primary:hover {
-    background: var(--accent-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(232, 184, 67, 0.3);
-  }
-  .btn-primary .arrow { transition: transform 0.25s; }
-  .btn-primary:hover .arrow { transform: translateX(4px); }
-  .btn-primary:disabled {
-    opacity: 0.6;
-    cursor: wait;
-    transform: none;
-    box-shadow: none;
-  }
-  .btn-large {
-    padding: 22px 40px;
-    font-size: 16px;
-  }
-  .btn-secondary {
-    background: transparent;
-    color: var(--primary);
-    border: 1px solid var(--border-strong);
-  }
-  .btn-secondary:hover {
-    border-color: var(--primary);
-    background: rgba(242, 241, 237, 0.05);
-  }
-  .link-arrow {
-    color: var(--accent-ink);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 15px;
-    border-bottom: 1px solid var(--accent);
-    padding-bottom: 2px;
-    transition: opacity 0.2s;
-  }
-  .link-arrow:hover { opacity: 0.7; }
-
-  /* ===== HERO ===== */
-  .hero {
-    min-height: 92vh;
-    position: relative;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    padding: 140px 0 60px;
-  }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background:
-      radial-gradient(1000px 620px at 26% 38%, rgba(232,184,67,0.09), transparent 62%),
-      radial-gradient(800px 520px at 82% 78%, rgba(232,184,67,0.05), transparent 60%);
-  }
-  .hero .container {
-    position: relative;
-    z-index: 2;
-  }
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--accent-ink);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    margin-bottom: 32px;
-    padding: 10px 18px;
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    background: var(--accent-soft);
-  }
-  .hero-eyebrow .pulse {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-  .hero h1 {
-    font-family: 'Futura', 'Jost', sans-serif;
-    font-weight: 700;
-    font-size: clamp(44px, 7.5vw, 104px);
-    line-height: 0.98;
-    letter-spacing: -2.5px;
-    margin-bottom: 28px;
-    max-width: 1100px;
-  }
-  .hero h1 .accent { color: inherit; font-style: italic; }
-  .hero h1 .line { display: block; }
-  .hero .sub {
-    font-size: clamp(17px, 1.35vw, 21px);
-    color: var(--text-strong);
-    margin-bottom: 44px;
-    max-width: 660px;
-    line-height: 1.55;
-    font-weight: 500;
-  }
-  .hero-ctas {
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-bottom: 56px;
-  }
-  /* nicchie: si vede subito per chi è */
-  .hero-niches {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    max-width: 860px;
-    margin: -24px 0 48px;
-  }
-  .niches-label {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--accent-ink);
-    margin-right: 6px;
-  }
-  .niche-chip {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-strong);
-    background: var(--bg-card);
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    padding: 7px 14px;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  .niche-chip-all {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-    white-space: normal;
-  }
-  .hero-trust {
-    display: flex;
-    gap: 32px;
-    flex-wrap: wrap;
-    padding-top: 32px;
-    border-top: 1px solid var(--border);
-    max-width: 720px;
-  }
-  .hero-trust-item {
-    flex: 1;
-    min-width: 180px;
-  }
-  .hero-trust-item .quote {
-    font-size: 14px;
-    color: var(--primary);
-    line-height: 1.5;
-    margin-bottom: 8px;
-    font-style: italic;
-    font-weight: 500;
-  }
-  .hero-trust-item .author {
-    font-size: 12px;
-    color: var(--text);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    font-weight: 600;
-  }
-
-  /* ===== SECTIONS GENERIC ===== */
-  section {
-    padding: 130px 0;
-    position: relative;
-  }
-  .section-title {
-    font-family: 'Futura', sans-serif;
-    font-weight: 700;
-    font-size: clamp(34px, 4.5vw, 60px);
-    line-height: 1.05;
-    letter-spacing: -1.5px;
-    margin-bottom: 28px;
-    max-width: 920px;
-  }
-  /* Firma visiva su scuro: parola-chiave in oro corsivo + tratto sotto */
-  .section-title .accent {
-    color: var(--accent);
-    font-style: italic;
-    background: linear-gradient(90deg, rgba(232,184,67,0.75), rgba(232,184,67,0.2)) no-repeat left 92%;
-    background-size: 100% 0.08em;
-    padding: 0 0.06em;
-  }
-  .section-intro {
-    font-size: 18px;
-    color: var(--text-strong);
-    max-width: 680px;
-    margin-bottom: 64px;
-    line-height: 1.65;
-  }
-
-  /* ===== PAS (problema/soluzione) ===== */
-  #problema {
-    background: var(--bg);
-    border-top: 1px solid var(--border);
-  }
-  .pas-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-  }
-  .pas-problems {
-    list-style: none;
-  }
-  .pas-problems li {
-    padding: 28px 0;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    gap: 18px;
-    align-items: flex-start;
-    font-size: 18px;
-    line-height: 1.5;
-    color: var(--primary);
-  }
-  .pas-problems li:last-child { border-bottom: none; }
-  .pas-problems li::before {
-    content: '✕';
-    color: #B33B3B;
-    font-size: 18px;
-    font-weight: 700;
-    flex-shrink: 0;
-    line-height: 1.5;
-  }
-  .pas-solution {
-    background: var(--bg-2);
-    padding: 48px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    position: sticky;
-    top: 100px;
-  }
-  .pas-solution h3 {
-    font-family: 'Futura', sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 16px;
-    line-height: 1.15;
-    letter-spacing: -0.5px;
-  }
-  .pas-solution h3 .accent { color: var(--accent); }
-  .pas-solution p {
-    font-size: 16px;
-    color: var(--text-strong);
-    line-height: 1.7;
-    margin-bottom: 16px;
-  }
-  .pas-solution .check-list {
-    list-style: none;
-    margin-top: 24px;
-  }
-  .pas-solution .check-list li {
-    padding: 8px 0;
-    padding-left: 28px;
-    position: relative;
-    font-size: 15px;
-    color: var(--primary);
-  }
-  .pas-solution .check-list li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: var(--accent-ink);
-    font-weight: 700;
-  }
-
-  /* ===== SERVIZI (3 card, senza prezzi) ===== */
-  #servizi { background: var(--bg); padding-top: 0; }
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    margin-top: 56px;
-    align-items: stretch;
-  }
-  .service-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 40px 32px 32px;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
-    transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.3, 1), border-color 0.35s, box-shadow 0.35s;
-  }
-  /* tutta la card è un link: al passaggio "ti tira dentro" */
-  .service-card:hover {
-    transform: translateY(-6px) scale(1.02);
-    border-color: var(--accent);
-    box-shadow: 0 26px 56px rgba(0,0,0,0.45);
-  }
-  .service-card-featured {
-    background: linear-gradient(180deg, var(--bg-3) 0%, var(--bg-2) 100%);
-    border-color: var(--accent-ink);
-    border-width: 2px;
-    box-shadow: 0 0 0 1px rgba(232,184,67,0.22), 0 24px 56px rgba(0,0,0,0.4);
-    transform: translateY(-8px);
-  }
-  .service-card-featured:hover { transform: translateY(-12px) scale(1.015); }
-  .service-badge {
-    position: absolute;
-    top: -14px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--accent);
-    color: var(--ink);
-    font-family: 'Futura', sans-serif;
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    padding: 8px 18px;
-    border-radius: 999px;
-    box-shadow: 0 8px 24px rgba(232,184,67,0.3);
-    white-space: nowrap;
-  }
-  .service-tag {
-    font-family: 'Futura', sans-serif;
-    font-size: 11px;
-    color: var(--accent-ink);
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-  }
-  .service-name {
-    font-family: 'Futura', sans-serif;
-    font-weight: 700;
-    font-size: clamp(30px, 3vw, 40px);
-    line-height: 1.05;
-    letter-spacing: -1.5px;
-    margin: 0 0 14px;
-    color: var(--primary);
-  }
-  .service-tagline {
-    font-size: 17px;
-    color: var(--text-strong);
-    line-height: 1.45;
-    font-style: italic;
-    margin-bottom: 28px;
-    min-height: 50px;
-  }
-  .service-tagline .accent {
-    color: var(--accent-ink);
-    font-style: italic;
-    font-weight: 600;
-  }
-  .service-features {
-    list-style: none;
-    margin: 0 0 32px;
-    padding: 0;
-    flex-grow: 1;
-  }
-  .service-features li {
-    padding: 10px 0;
-    padding-left: 26px;
-    position: relative;
-    font-size: 14.5px;
-    color: var(--primary);
-    line-height: 1.5;
-    border-bottom: 1px solid var(--border);
-  }
-  .service-features li:last-child { border-bottom: none; }
-  .service-features li::before {
-    content: '\2713';
-    position: absolute;
-    left: 0; top: 11px;
-    color: var(--accent-ink);
-    font-weight: 700;
-  }
-  .service-features li strong {
-    color: var(--primary);
-    font-weight: 700;
-  }
-  /* freccia d'ingresso: l'unico invito, niente scritte */
-  .service-go {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    margin-top: 8px;
-  }
-  .service-go .go-circle {
-    width: 54px; height: 54px;
-    border-radius: 50%;
-    border: 2px solid var(--accent);
-    color: var(--accent-ink);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    font-weight: 700;
-    transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.3, 1), background 0.3s, color 0.3s;
-  }
-  .service-card-featured .go-circle {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--ink);
-  }
-  .service-card:hover .go-circle {
-    background: var(--accent);
-    color: var(--ink);
-    transform: translateX(10px);
-  }
-
-  /* ===== METODO (4 pilastri) ===== */
-  #metodo {
-    background: var(--bg-2);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    border-top: 1px solid var(--border);
-  }
-  .step {
-    padding: 44px 28px;
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    transition: background 0.25s;
-  }
-  .step:last-child { border-right: none; }
-  .step:hover { background: var(--bg-3); }
-  .step-number {
-    font-family: 'Futura', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--accent-ink);
-    letter-spacing: 3px;
-    margin-bottom: 28px;
-  }
-  .step h3 {
-    font-family: 'Futura', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 14px;
-    line-height: 1.15;
-    letter-spacing: -0.5px;
-  }
-  .step p {
-    font-size: 15px;
-    color: var(--text-strong);
-    line-height: 1.65;
-  }
-  .step .duration {
-    display: inline-block;
-    margin-top: 22px;
-    font-size: 11px;
-    color: var(--accent-ink);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    background: var(--accent-soft);
-    border-radius: 999px;
-    font-weight: 600;
-  }
-
-  /* ===== RECAP AFFIANCAMENTO (senza prezzi) ===== */
-  .price-card {
-    margin-top: 64px;
-    background: linear-gradient(180deg, var(--bg-3) 0%, var(--bg-2) 100%);
-    border: 2px solid var(--accent);
-    border-radius: 8px;
-    padding: 48px;
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 48px;
-    align-items: center;
-    box-shadow: 0 0 0 1px rgba(232,184,67,0.22), 0 24px 56px rgba(0,0,0,0.4);
-    position: relative;
-  }
-  .price-badge {
-    position: absolute;
-    top: -14px;
-    left: 48px;
-    background: var(--accent);
-    color: var(--ink);
-    font-family: 'Futura', sans-serif;
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    padding: 8px 18px;
-    border-radius: 999px;
-    box-shadow: 0 8px 24px rgba(232,184,67,0.3);
-  }
-  .price-card h3 {
-    font-family: 'Futura', sans-serif;
-    font-size: clamp(26px, 2.6vw, 36px);
-    font-weight: 700;
-    letter-spacing: -1px;
-    line-height: 1.1;
-    margin-bottom: 14px;
-  }
-  .price-card .price-includes {
-    list-style: none;
-  }
-  .price-card .price-includes li {
-    padding: 9px 0;
-    padding-left: 28px;
-    position: relative;
-    font-size: 15px;
-    color: var(--primary);
-    border-bottom: 1px solid var(--border);
-  }
-  .price-card .price-includes li:last-child { border-bottom: none; }
-  .price-card .price-includes li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: var(--accent-ink);
-    font-weight: 700;
-  }
-  .price-box {
-    text-align: center;
-    padding: 36px 28px;
-    background: rgba(232,184,67,0.06);
-    border: 1px solid rgba(232,184,67,0.25);
-    border-radius: 6px;
-  }
-  .price-box .price-label {
-    font-size: 11px;
-    color: var(--text);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    font-weight: 600;
-    display: block;
-    margin-bottom: 10px;
-  }
-  .price-box .price-value {
-    font-family: 'Futura', sans-serif;
-    font-size: clamp(40px, 4vw, 54px);
-    font-weight: 700;
-    color: var(--accent-ink);
-    line-height: 1;
-    letter-spacing: -1.5px;
-    display: block;
-  }
-  .price-box .price-period {
-    font-size: 15px;
-    color: var(--text-strong);
-    display: block;
-    margin: 8px 0 14px;
-  }
-  .price-box .price-note {
-    font-size: 13px;
-    color: var(--text);
-    line-height: 1.55;
-    margin-bottom: 24px;
-  }
-  .price-box .btn { width: 100%; }
-
-  /* ===== COME FUNZIONA ===== */
-  #come-funziona { background: var(--bg); }
-  .onboarding {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .onboarding-step {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 40px 32px;
-    transition: transform 0.25s, border-color 0.25s;
-  }
-  .onboarding-step:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent-ink);
-  }
-
-  /* ===== PER CHI ===== */
-  #per-chi {
-    background: var(--bg-2);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-  .fit-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-  .fit-col {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 40px 36px;
-  }
-  .fit-col.fit-yes { border-left: 3px solid var(--accent); }
-  .fit-col.fit-no { border-left: 3px solid #B33B3B; }
-  .fit-col h3 {
-    font-family: 'Futura', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 20px;
-    letter-spacing: -0.5px;
-  }
-  .fit-col ul { list-style: none; }
-  .fit-col li {
-    padding: 12px 0;
-    padding-left: 30px;
-    position: relative;
-    font-size: 16px;
-    line-height: 1.5;
-    color: var(--primary);
-    border-bottom: 1px solid var(--border);
-  }
-  .fit-col li:last-child { border-bottom: none; }
-  .fit-yes li::before {
-    content: '✓';
-    position: absolute; left: 0;
-    color: var(--accent-ink);
-    font-weight: 700;
-  }
-  .fit-no li::before {
-    content: '✕';
-    position: absolute; left: 0;
-    color: #B33B3B;
-    font-weight: 700;
-  }
-
-  /* ===== TESTIMONIALS ===== */
-  #risultati {
-    background: var(--bg);
-  }
-  .testi-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-  }
-  .testi-screen {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: all 0.25s;
-    position: relative;
-  }
-  .testi-screen:hover {
-    border-color: var(--accent-ink);
-    transform: translateY(-4px);
-    box-shadow: 0 20px 48px rgba(0,0,0,0.4);
-  }
-  .testi-amount {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    z-index: 2;
-    background: var(--accent);
-    color: var(--ink);
-    font-family: 'Futura', sans-serif;
-    font-weight: 700;
-    font-size: 12px;
-    padding: 7px 14px;
-    border-radius: 999px;
-    letter-spacing: 0.5px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-  }
-  .testi-screen-img {
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    background: var(--bg-3);
-    border-bottom: 1px solid var(--border);
-  }
-  .testi-screen-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-  }
-  .testi-screen figcaption {
-    padding: 22px 24px;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--primary);
-    flex-grow: 1;
-  }
-  .testi-screen figcaption strong {
-    color: var(--accent-ink);
-    font-weight: 700;
-  }
-  .testi-disclaimer {
-    margin-top: 48px;
-    text-align: center;
-    font-size: 12px;
-    color: var(--text);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    line-height: 1.8;
-    padding-top: 32px;
-    border-top: 1px solid var(--border);
-  }
-
-  /* ===== ABOUT ===== */
-  #chi-sono {
-    background: var(--bg-2);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 80px;
-    align-items: center;
-  }
-  .about-photo {
-    position: relative;
-    aspect-ratio: 4/5;
-    border-radius: 4px;
-    overflow: hidden;
-    background: var(--bg-3);
-  }
-  .about-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    filter: contrast(1.05);
-  }
-  .about-photo::after {
-    content: '';
-    position: absolute;
-    bottom: -1px; right: -1px;
-    width: 60%; height: 1px;
-    background: var(--accent);
-  }
-  .about-photo::before {
-    content: '';
-    position: absolute;
-    bottom: -1px; right: -1px;
-    width: 1px; height: 60%;
-    background: var(--accent);
-  }
-  .about-content h2 {
-    font-family: 'Futura', sans-serif;
-    font-weight: 700;
-    font-size: clamp(32px, 4vw, 50px);
-    line-height: 1.05;
-    letter-spacing: -1px;
-    margin-bottom: 28px;
-  }
-  .about-content p {
-    font-size: 17px;
-    line-height: 1.75;
-    margin-bottom: 20px;
-    color: var(--primary);
-    opacity: 0.88;
-  }
-  .about-content .highlight { color: var(--accent-ink); font-weight: 700; }
-
-  /* ===== FAQ ===== */
-  #faq {
-    background: var(--bg);
-  }
-  .faq-list {
-    max-width: 880px;
-  }
-  details {
-    border-bottom: 1px solid var(--border);
-    padding: 26px 0;
-    cursor: pointer;
-  }
-  details summary {
-    font-family: 'Futura', sans-serif;
-    font-size: clamp(17px, 1.5vw, 21px);
-    font-weight: 700;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--primary);
-    gap: 24px;
-    letter-spacing: -0.3px;
-  }
-  details summary::-webkit-details-marker { display: none; }
-  details summary::after {
-    content: '+';
-    font-size: 30px;
-    color: var(--accent-ink);
-    font-weight: 300;
-    transition: transform 0.3s;
-    flex-shrink: 0;
-  }
-  details[open] summary::after { transform: rotate(45deg); }
-  details p {
-    margin-top: 16px;
-    color: var(--text-strong);
-    font-size: 16px;
-    line-height: 1.7;
-    max-width: 720px;
-  }
-
-  /* ===== CANDIDATURA (form) ===== */
-  #candidatura {
-    background: var(--bg-2);
-    border-top: 1px solid var(--border);
-    position: relative;
-    overflow: hidden;
-  }
-  #candidatura::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at center, var(--accent-soft) 0%, transparent 65%);
-    pointer-events: none;
-  }
-  #candidatura .container { position: relative; z-index: 2; }
-  .candidatura-head {
-    text-align: center;
-    max-width: 720px;
-    margin: 0 auto 56px;
-  }
-  .candidatura-head .section-title { margin-left: auto; margin-right: auto; }
-  .candidatura-head .section-intro { margin: 0 auto; }
-
-  .form-card {
-    max-width: 640px;
-    margin: 0 auto;
-    background: var(--bg-card);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    padding: 48px;
-    box-shadow: 0 24px 64px rgba(0,0,0,0.45);
-    position: relative;
-    overflow: hidden;
-  }
-  .form-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 4px;
-    background: linear-gradient(90deg, var(--accent), transparent);
-  }
-  .form-progress {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 36px;
-  }
-  .form-progress-label {
-    font-family: 'Futura', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent-ink);
-  }
-  .form-progress-bar {
-    flex: 1;
-    height: 3px;
-    background: var(--bg-3);
-    border-radius: 3px;
-    margin-left: 20px;
-    overflow: hidden;
-  }
-  .form-progress-bar span {
-    display: block;
-    height: 100%;
-    background: var(--accent);
-    border-radius: 3px;
-    transition: width 0.35s ease;
-  }
-
-  .form-step { display: none; }
-  .form-step.active { display: block; animation: step-in 0.35s ease; }
-  @keyframes step-in {
-    from { opacity: 0; transform: translateX(16px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-  .form-question {
-    font-family: 'Futura', sans-serif;
-    font-size: clamp(20px, 2vw, 26px);
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    line-height: 1.2;
-    margin-bottom: 8px;
-  }
-  .form-hint {
-    font-size: 14px;
-    color: var(--text);
-    margin-bottom: 24px;
-    line-height: 1.5;
-  }
-  .form-field { margin-bottom: 20px; }
-  .form-field label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--text-strong);
-    margin-bottom: 8px;
-  }
-  .form-field input[type="text"],
-  .form-field input[type="email"],
-  .form-field textarea {
-    width: 100%;
-    background: var(--bg-card);
-    border: 1px solid var(--border-strong);
-    border-radius: 6px;
-    color: var(--primary);
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 500;
-    padding: 15px 18px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .form-field input:focus,
-  .form-field textarea:focus {
-    border-color: var(--accent-ink);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-  }
-  .form-field input::placeholder,
-  .form-field textarea::placeholder { color: var(--text); opacity: 0.7; }
-  .form-field textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
-
-  .choice-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-bottom: 20px;
-  }
-  .choice-row.cols-3 { grid-template-columns: 1fr; }
-  .choice {
-    background: var(--bg-card);
-    border: 1px solid var(--border-strong);
-    border-radius: 6px;
-    color: var(--primary);
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 600;
-    padding: 18px 20px;
-    cursor: pointer;
-    text-align: center;
-    transition: all 0.2s;
-  }
-  .choice:hover { border-color: var(--accent-ink); }
-  .choice.selected {
-    border-color: var(--accent-ink);
-    background: var(--accent-soft);
-    color: var(--accent-ink);
-    box-shadow: 0 0 0 1px var(--accent);
-  }
-
-  .form-error-msg {
-    display: none;
-    color: #E07070;
-    font-size: 14px;
-    margin: -8px 0 16px;
-  }
-  .form-error-msg.show { display: block; }
-
-  .form-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    margin-top: 32px;
-  }
-  .form-back {
-    background: none;
-    border: none;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    padding: 10px 0;
-    transition: color 0.2s;
-  }
-  .form-back:hover { color: var(--primary); }
-  .form-nav .btn { flex: 1; max-width: 320px; margin-left: auto; }
-
-  .form-privacy {
-    font-size: 12px;
-    color: var(--text);
-    margin-top: 18px;
-    line-height: 1.5;
-    text-align: center;
-  }
-  .form-privacy a { color: var(--text-strong); }
-
-  .form-final {
-    display: none;
-    text-align: center;
-    padding: 24px 0 8px;
-  }
-  .form-final.show { display: block; animation: step-in 0.35s ease; }
-  .form-final .final-icon {
-    width: 64px; height: 64px;
-    border-radius: 50%;
-    background: var(--accent-soft);
-    border: 2px solid var(--accent);
-    color: var(--accent-ink);
-    font-size: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 24px;
-  }
-  .form-final h3 {
-    font-family: 'Futura', sans-serif;
-    font-size: 26px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    letter-spacing: -0.5px;
-  }
-  .form-final p {
-    color: var(--text-strong);
-    font-size: 16px;
-    line-height: 1.65;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-  .form-final.error .final-icon {
-    border-color: #B33B3B;
-    color: #E07070;
-    background: rgba(179,59,59,0.1);
-  }
-  .form-final a { color: var(--accent-ink); }
-
-  .candidatura-meta {
-    margin-top: 44px;
-    display: flex;
-    justify-content: center;
-    gap: 32px;
-    flex-wrap: wrap;
-    font-size: 13px;
-    color: var(--text);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-  .candidatura-meta-item {
-    display: flex; align-items: center; gap: 8px;
-  }
-  .candidatura-meta-item::before {
-    content: '✓';
-    color: var(--accent-ink);
-    font-weight: 700;
-  }
-
-  /* ===== STICKY MOBILE CTA ===== */
-  .sticky-cta {
-    display: none;
-    position: fixed;
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    left: 16px; right: 16px;
-    z-index: 90;
-    background: var(--accent);
-    color: var(--ink);
-    padding: 16px 24px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 15px;
-    text-align: center;
-    box-shadow: 0 12px 36px rgba(0,0,0,0.45), 0 0 0 1px rgba(232,184,67,0.3);
-    letter-spacing: 0.5px;
-    transition: transform 0.2s;
-  }
-  .sticky-cta:hover { transform: translateY(-2px); }
-
-  /* ===== FOOTER (scuro, chiude la pagina) ===== */
-  footer {
-    padding: 80px 0 40px;
-    background: var(--ink);
-    border-top: none;
-  }
-  footer .logo { color: #F3F2EF; }
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 48px;
-    margin-bottom: 64px;
-  }
-  footer h4 {
-    font-family: 'Futura', sans-serif;
-    font-size: 12px;
-    color: rgba(243, 242, 239, 0.45);
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
-    font-weight: 700;
-  }
-  footer p, footer a {
-    color: #F3F2EF;
-    opacity: 0.78;
-    font-size: 15px;
-    text-decoration: none;
-    line-height: 1.9;
-    display: block;
-    transition: opacity 0.2s, color 0.2s;
-  }
-  footer a:hover { opacity: 1; color: var(--accent-ink); }
-  footer .brand-tagline {
-    margin-top: 16px;
-    max-width: 360px;
-    color: rgba(243, 242, 239, 0.55);
-    line-height: 1.7;
-  }
-  .footer-bottom {
-    padding-top: 32px;
-    border-top: 1px solid rgba(243, 242, 239, 0.12);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    color: rgba(243, 242, 239, 0.45);
-    font-size: 13px;
-  }
-  .footer-bottom a { color: rgba(243, 242, 239, 0.6); display: inline; opacity: 1; }
-  .footer-bottom a:hover { color: var(--accent-ink); }
-
-  /* ===== REVEAL ===== */
-  .reveal {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-  .js-reveal-on .reveal:not(.visible) {
-    opacity: 0;
-    transform: translateY(36px);
-  }
-  .reveal-d1 { transition-delay: 0.08s; }
-  .reveal-d2 { transition-delay: 0.16s; }
-  .reveal-d3 { transition-delay: 0.24s; }
-
-  /* ===== RESPONSIVE ===== */
-  @media (max-width: 980px) {
-    :root { --pad: 22px; }
-    .nav-links { gap: 18px; }
-    .nav-links a:not(.cta-nav) { font-size: 13px; }
-    section { padding: 90px 0; }
-    .hero { padding: 110px 0 70px; min-height: auto; }
-    .hero-bg { background-position: center; }
-    .hero-trust { gap: 24px; flex-direction: column; }
-    .pas-grid { grid-template-columns: 1fr; gap: 40px; }
-    .pas-solution { position: static; padding: 32px 26px; }
-    .services-grid { grid-template-columns: 1fr; gap: 36px; margin-top: 44px; }
-    .service-card { padding: 36px 26px 28px; }
-    .service-card-featured { transform: none; }
-    .service-card-featured:hover { transform: translateY(-3px); }
-    .service-tagline { min-height: 0; }
-    .steps { grid-template-columns: 1fr 1fr; }
-    .step { border-right: 1px solid var(--border); padding: 32px 22px; }
-    .step:nth-child(2n) { border-right: none; }
-    .price-card { grid-template-columns: 1fr; gap: 32px; padding: 40px 26px; }
-    .price-badge { left: 26px; }
-    .onboarding { grid-template-columns: 1fr; }
-    .fit-grid { grid-template-columns: 1fr; }
-    .testi-grid { grid-template-columns: 1fr; gap: 24px; }
-    .testi-screen-img { aspect-ratio: auto; max-height: 480px; }
-    .about-grid { grid-template-columns: 1fr; gap: 48px; }
-    .about-photo { max-width: 480px; }
-    .form-card { padding: 32px 22px; }
-    .choice-row { grid-template-columns: 1fr; }
-    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
-    .sticky-cta { display: block; }
-    #candidatura { padding-bottom: 150px; } /* spazio per sticky cta */
-  }
-  @media (max-width: 540px) {
-    section { padding: 72px 0; }
-    .hero { padding: 104px 0 56px; }
-    .hero h1 { letter-spacing: -1.5px; }
-    .hero .sub { margin-bottom: 32px; }
-    .hero-ctas { flex-direction: column; align-items: stretch; margin-bottom: 40px; }
-    .hero-eyebrow { letter-spacing: 2.5px; font-size: 11px; }
-    /* su schermi piccoli mostro solo la prima testimonianza dell'hero: meno scroll per arrivare al punto */
-    .hero-trust-item:nth-child(n+2) { display: none; }
-    .section-intro { margin-bottom: 44px; }
-    .steps { grid-template-columns: 1fr; }
-    .step { border-right: none; }
-    .footer-grid { grid-template-columns: 1fr; }
-    .btn { justify-content: center; width: 100%; }
-    .btn-large { padding: 20px 28px; }
-    .pas-problems li { font-size: 16px; padding: 22px 0; }
-    .form-card { padding: 28px 18px; }
-    .form-nav { flex-direction: column-reverse; align-items: stretch; }
-    .form-nav .btn { max-width: none; }
-    .form-back { text-align: center; }
-    .choice { padding: 16px 16px; }
-    .candidatura-meta { gap: 14px 24px; }
-    .testi-screen figcaption { font-size: 14px; padding: 18px 18px; }
-    .price-box { padding: 28px 20px; }
-  }
-
-  /* ===================================================================
-     RESTYLING 05/07/2026 — palette chiara (grigio neutro caldo + giallo
-     brand), signature: evidenziatore giallo sulle parole chiave.
-     Rifiniture quiete: progress, spotlight card, reveal, grana.
-     =================================================================== */
-
-  /* Barra di avanzamento lettura (oro, sotto la nav) */
-  #scrollProgress {
-    position: fixed; top: 0; left: 0;
-    height: 2px; width: 0;
-    background: linear-gradient(90deg, #8A6A2F, var(--accent));
-    z-index: 200;
-    box-shadow: 0 0 12px rgba(232,184,67,0.55);
-  }
-
-  /* Grana sottile su tutta la pagina (materia, non piatto digitale) */
-  body::after {
-    content: '';
-    position: fixed; inset: 0;
-    pointer-events: none;
-    z-index: 99;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
-  }
-
-  .hero .container { z-index: 3; }
-
-  /* Apertura orchestrata: le righe del titolo salgono da una maschera */
-  .hero-h1 .line { display: block; overflow: hidden; }
-  .hero-h1 .line-inner { display: block; }
-  .hero-h1 .line-inner {
-    transform: translateY(0);
-    transition: transform 0.95s cubic-bezier(0.2, 0.65, 0.15, 1);
-  }
-  .hero-h1 .line:nth-child(1) .line-inner { transition-delay: 0.12s; }
-  .hero-h1 .line:nth-child(2) .line-inner { transition-delay: 0.28s; }
-  body.preload .hero-h1 .line-inner { transform: translateY(112%); transition: none; }
-
-  /* La parola-chiave in oro si sottolinea da sola, come un tratto a mano */
-  .hero h1 .accent {
-    color: var(--accent);
-    background: linear-gradient(90deg, rgba(232,184,67,0.8), rgba(232,184,67,0.25)) no-repeat left 90%;
-    background-size: 100% 0.09em;
-    padding: 0 0.06em;
-    transition: background-size 0.8s ease 1.35s;
-  }
-  body.preload .hero h1 .accent { background-size: 0% 0.09em; transition: none; }
-
-  /* Reveal più materico: sale E mette a fuoco */
-  .js-reveal-on .reveal:not(.visible) {
-    opacity: 0;
-    transform: translateY(30px);
-    filter: blur(7px);
-  }
-  .reveal { transition: opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease; }
-
-  /* Card servizi: faro dorato che segue il mouse + bordo che si accende */
-  .service-card::before {
-    content: '';
-    position: absolute; inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.35s;
-    background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 0%),
-                rgba(232,184,67,0.10), transparent 42%);
-  }
-  .service-card:hover::before { opacity: 1; }
-
-  /* Bottone primario: lampo di luce al passaggio */
-  .btn-primary { position: relative; overflow: hidden; }
-  .btn-primary::after {
-    content: '';
-    position: absolute; top: 0; bottom: 0;
-    left: -80%; width: 50%;
-    background: linear-gradient(105deg, transparent, rgba(255,255,255,0.35), transparent);
-    transform: skewX(-20deg);
-    transition: left 0.6s ease;
-  }
-  .btn-primary:hover::after { left: 130%; }
-
-
-  /* Focus visibile da tastiera */
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-
-  /* ===== SEZIONE CERVELLO + CTA direct ===== */
-  #cervello {
-    background: var(--bg-2);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-  #cervello .onboarding-step { border-radius: 20px; }
-  .cta-direct {
-    text-align: center;
-    margin-top: 26px;
-    font-size: 15px;
-    color: var(--text-strong);
-  }
-  .cta-direct a { color: var(--accent-ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
-  .cta-direct a:hover { opacity: 0.75; }
-
-  /* ===== STATS BAND (numeri giganti — banda scura a contrasto) ===== */
-  .stats-band {
-    padding: 56px 0;
-    background: var(--ink);
-    border-top: none;
-    border-bottom: none;
-  }
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-  }
-  .stat { text-align: center; }
-  .stat-n {
-    display: block;
-    font-family: 'Futura', sans-serif;
-    font-weight: 700;
-    font-size: clamp(52px, 6vw, 88px);
-    line-height: 1;
-    letter-spacing: -2px;
-    color: var(--accent);
-    margin-bottom: 10px;
-    font-variant-numeric: tabular-nums;
-  }
-  .stat-l {
-    display: block;
-    font-size: 13px;
-    color: rgba(243, 242, 239, 0.62);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    font-weight: 600;
-    max-width: 300px;
-    margin: 0 auto;
-  }
-  @media (max-width: 980px) {
-    .stats-grid { grid-template-columns: 1fr; gap: 32px; }
-  }
-
-  /* ===== MARQUEE giallo brand ===== */
-  .marquee {
-    overflow: hidden;
-    padding: 20px 0;
-    border-bottom: none;
-    background: var(--accent);
-  }
-  .marquee-track {
-    display: flex;
-    align-items: center;
-    gap: 36px;
-    width: max-content;
-    animation: marquee 30s linear infinite;
-  }
-  .marquee-track span {
-    font-family: 'Futura', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 3.5px;
-    text-transform: uppercase;
-    color: var(--ink);
-    white-space: nowrap;
-  }
-  .marquee-track i { color: rgba(27, 27, 30, 0.5); font-style: normal; font-size: 13px; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
-
-  /* ===== METODO in stile bento ===== */
-  .steps { gap: 14px; border-top: none; }
-  .step {
-    border: 1px solid var(--border) !important;
-    border-radius: 20px;
-    background: var(--bg-3);
-    transition: transform 0.25s, border-color 0.25s, background 0.25s;
-  }
-  .step:hover {
-    transform: translateY(-4px);
-    border-color: rgba(232,184,67,0.5) !important;
-    background: var(--bg-card);
-  }
-
-  /* ===== STICKY CTA anche desktop (dopo l'hero) ===== */
-  .sticky-cta.on { display: block; }
-  @media (min-width: 981px) {
-    .sticky-cta.on {
-      left: 50%; right: auto;
-      transform: translateX(-50%);
-      padding: 16px 36px;
-      bottom: 22px;
-    }
-    .sticky-cta.on:hover { transform: translateX(-50%) translateY(-2px); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .marquee-track { animation: none; }
-    body::after { display: none; }
-    .js-reveal-on .reveal:not(.visible) { opacity: 1; transform: none; filter: none; }
-    body.preload .hero-h1 .line-inner { transform: none; }
-    body.preload .hero h1 .accent { background-size: 100% 0.09em; }
-    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  }
-</style>
-<!-- Meta Pixel (attivato solo con consenso) -->
-<script>
-(function(){
-  var KEY='ac_consenso_marketing';
-  function avviaPixel(){
-    if(window.fbq)return;
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window,document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init','1757630538557229');
-    fbq('track','PageView');
-  }
-  function scelta(v){
-    try{localStorage.setItem(KEY,v);}catch(e){}
-    var b=document.getElementById('ac-cookie-banner');
-    if(b&&b.parentNode)b.parentNode.removeChild(b);
-    if(v==='si')avviaPixel();
-  }
-  function mostraBanner(){
-    if(document.getElementById('ac-cookie-banner'))return;
-    var d=document.createElement('div');
-    d.id='ac-cookie-banner';
-    d.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#14110E;color:#EDE6D8;padding:14px 18px;font-size:14px;line-height:1.4;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;box-shadow:0 -2px 14px rgba(0,0,0,.35)';
-    d.innerHTML='<span style="max-width:560px">Questo sito usa il Pixel Meta (cookie di marketing) solo per misurare le campagne pubblicitarie. <a href="cookie.html" style="color:#C8A45B;text-decoration:underline">Cookie policy</a></span>'
-      +'<span style="display:flex;gap:10px">'
-      +'<button id="ac-ck-si" style="background:#C8A45B;color:#14110E;border:0;padding:9px 22px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer">Accetta</button>'
-      +'<button id="ac-ck-no" style="background:transparent;color:#EDE6D8;border:1px solid #8A7F6E;padding:9px 22px;border-radius:6px;font-size:14px;cursor:pointer">Rifiuta</button>'
-      +'</span>';
-    document.body.appendChild(d);
-    document.getElementById('ac-ck-si').onclick=function(){scelta('si');};
-    document.getElementById('ac-ck-no').onclick=function(){scelta('no');};
-  }
-  var v=null; try{v=localStorage.getItem(KEY);}catch(e){}
-  if(v==='si'){avviaPixel();}
-  else if(v!=='no'){
-    if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',mostraBanner);}
-    else{mostraBanner();}
-  }
-  document.addEventListener('click',function(e){
-    var a=e.target&&e.target.closest?e.target.closest('a'):null;
-    if(!a||!window.fbq)return;
-    var href=a.getAttribute('href')||'';
-    if(href.indexOf('mailto:')===0||href.indexOf('#candidatura')!==-1||href.indexOf('wa.me')!==-1){
-      fbq('track','Contact');
-    }
-  });
-})();
-</script>
-<!-- End Meta Pixel -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clienti in target da Instagram per architetti, geometri, ingegneri e imprese edili · Giacomo Bonci</title>
+<meta name="description" content="Ti insegniamo a fare contenuti che partono dal problema del tuo cliente, la pubblicità la gestiamo noi e in 6 mesi sei autonomo. Per architetti, ingegneri, geometri, interior designer e imprese edili. Prenota la call gratuita.">
+<meta name="theme-color" content="#101215">
+<meta property="og:title" content="Clienti in target da Instagram, per chi progetta e costruisce">
+<meta property="og:description" content="Affiancamento di 6 mesi per studi tecnici e imprese edili: contenuti, pubblicità e storie. Lo stesso metodo che usiamo nel mio studio di progettazione, amstudio.">
+<meta property="og:image" content="https://archiconsulting.it/images/giacomo.webp">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/Jost-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/giacomo.webp" as="image">
+<link rel="stylesheet" href="stile.css">
+<script data-goatcounter="https://archiconsulting.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
-<!-- ===== NAV ===== -->
-<nav id="topnav">
-  <div class="container">
-    <a href="#top" class="logo">ARCHICONSULTING<span class="dot">.</span></a>
-    <ul class="nav-links">
-      <li><a href="#risultati">Risultati</a></li>
-      <li><a href="#candidatura" class="cta-nav">Candidati</a></li>
-    </ul>
-  </div>
-</nav>
-
-<!-- ===== HERO ===== -->
-<header class="hero" id="top">
-  <div class="hero-bg"></div>
-  <div class="container">
-    <div class="reveal visible">
-      <span class="hero-eyebrow"><span class="pulse"></span>Personal brand + IA per professionisti</span>
-    </div>
-    <h1 class="reveal visible reveal-d1 hero-h1">
-      <span class="line"><span class="line-inner">Il tuo personal brand,</span></span>
-      <span class="line"><span class="line-inner">trasformato in <span class="accent">clienti.</span></span></span>
-    </h1>
-    <p class="sub reveal visible reveal-d2">
-      Molti professionisti sono bravissimi nel loro lavoro e invisibili online.
-      Costruiamo il tuo personal brand e lo trasformiamo in richieste:
-      strategia ogni settimana, pubblicità gestita da noi,
-      contenuti nella tua voce.
-    </p>
-    <div class="hero-ctas reveal visible reveal-d2">
-      <a href="#candidatura" class="btn btn-primary btn-large">
-        Prenota la call gratuita — 15 minuti
-        <span class="arrow">→</span>
-      </a>
-      <a href="#risultati" class="link-arrow">Guarda i risultati reali →</a>
-    </div>
-    <div class="hero-niches reveal visible reveal-d2" aria-label="Per chi è">
-      <span class="niches-label">Per chi &egrave;:</span>
-      <span class="niche-chip">Architetti</span>
-      <span class="niche-chip">Interior designer</span>
-      <span class="niche-chip">Geometri</span>
-      <span class="niche-chip">Ingegneri</span>
-      <span class="niche-chip">Avvocati</span>
-      <span class="niche-chip">Commercialisti</span>
-      <span class="niche-chip">Consulenti finanziari</span>
-      <span class="niche-chip">Nutrizionisti</span>
-      <span class="niche-chip">Fisioterapisti</span>
-      <span class="niche-chip">Dentisti</span>
-      <span class="niche-chip">Fotografi</span>
-      <span class="niche-chip niche-chip-all">…e ogni professionista che vende un servizio</span>
-    </div>
-    <div class="hero-trust reveal visible reveal-d3">
-      <div class="hero-trust-item">
-        <p class="quote">"Lavoro da 9.000€ chiuso in 10 giorni dal primo follower."</p>
-        <p class="author">E.T. · Titolare di studio, Cagliari</p>
-      </div>
-      <div class="hero-trust-item">
-        <p class="quote">"Preventivo da 5.800€ firmato. 2 nuove richieste in una settimana."</p>
-        <p class="author">S.F. · Libera professionista, Nord Italia</p>
-      </div>
-      <div class="hero-trust-item">
-        <p class="quote">"Un nuovo cliente ci ha conosciuto tramite Instagram."</p>
-        <p class="author">A.C. · Studio professionale</p>
-      </div>
-    </div>
-  </div>
+<header class="barra">
+  <p class="marchio">Giacomo Bonci<span> · ArchiConsulting</span></p>
+  <a class="bottone bottone-piccolo" href="#prenota" data-cta>Prenota la call gratuita</a>
 </header>
 
-<!-- ===== NUMERI (stats band) ===== -->
-<section class="stats-band" aria-label="I numeri">
-  <div class="container stats-grid reveal">
-    <div class="stat">
-      <span class="stat-n" data-count="50" data-suffix="+">50+</span>
-      <span class="stat-l">studi e professionisti affiancati</span>
+<main id="contenuto">
+
+<!-- ============ APERTURA ============ -->
+<section class="apertura" aria-labelledby="titolo">
+  <div class="apertura-testo">
+    <h1 id="titolo"><span class="riga-mask"><span class="riga">Clienti in target</span></span> <span class="riga-mask"><span class="riga">da Instagram</span></span>
+      <span class="per-chi">per architetti, ingegneri, geometri, interior designer e imprese edili</span></h1>
+    <p class="sottotitolo">Ti insegniamo a fare contenuti che partono dal problema del tuo cliente e la pubblicità la gestiamo noi. Alla fine dei 6 mesi sei completamente autonomo. È lo stesso metodo che usiamo nel mio studio di progettazione, amstudio.</p>
+    <div class="azione">
+      <a class="bottone" href="#prenota" data-cta>Prenota la call gratuita</a>
+      <p class="sotto-bottone">Su Zoom, con me: guardiamo insieme il tuo profilo e ti dico se posso aiutarti bene, altrimenti te lo dico chiaramente.</p>
     </div>
-    <div class="stat">
-      <span class="stat-n">9.000€</span>
-      <span class="stat-l">lavoro chiuso in 10 giorni dal primo follower</span>
-    </div>
-    <div class="stat">
-      <span class="stat-n" data-count="3">3</span>
-      <span class="stat-l">nuovi percorsi al mese, non di più</span>
+  </div>
+  <figure class="apertura-foto">
+    <img src="images/giacomo.webp" width="1000" height="1249" alt="Giacomo Bonci">
+    <figcaption class="prova-blocco">
+      <strong>39.114</strong>
+      <span>persone seguono il mio studio di progettazione, amstudio, su Instagram</span>
+      <small>Dato letto da Meta il 15 dicembre 2026</small>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ============ IL PROBLEMA ============ -->
+<section class="pezzi chiaro" aria-labelledby="pezzi-titolo">
+  <div class="griglia">
+    <h2 id="pezzi-titolo" class="titolo-sezione asse">Se manca un pezzo, non funziona niente</h2>
+    <p class="testo-grande asse">In ogni call conoscitiva apro il tuo profilo e quasi sempre trovo gli stessi tre problemi. Magari pubblichi da tempo e ci metti anche impegno, però le richieste che arrivano sono poche e spesso non sono in target.</p>
+    <p class="nota-lato">Tocca i pezzi che oggi hai già: vedi subito cosa ti manca.</p>
+    <ul class="elenco-pezzi asse" role="list">
+      <li><button type="button" class="pezzo" aria-pressed="false" data-nome="contenuti che partono dal problema">
+        <span class="pezzo-nome">Contenuti che partono dal problema del tuo cliente</span>
+        <span class="pezzo-testo">Magari pubblichi anche tanto, però quando apro il profilo io non vedo chi sei e non vedo cosa fai, perché chiaramente i contenuti partono dal tuo lavoro e non dal problema di chi deve ristrutturare.</span>
+        <span class="pezzo-stato">Tocca se ce l'hai</span></button></li>
+      <li><button type="button" class="pezzo" aria-pressed="false" data-nome="pubblicità impostata bene">
+        <span class="pezzo-nome">La pubblicità che porta sul profilo chi non ti conosce</span>
+        <span class="pezzo-testo">Senza pubblicità ti vede solo chi ti conosce già, quindi chiaramente resti nel passaparola; e se c'è ma arrivano contatti fuori target, vuol dire che è impostata male.</span>
+        <span class="pezzo-stato">Tocca se ce l'hai</span></button></li>
+      <li><button type="button" class="pezzo" aria-pressed="false" data-nome="storie ogni giorno">
+        <span class="pezzo-nome">Le storie, ogni giorno</span>
+        <span class="pezzo-testo">Io posso anche attivare la pubblicità, ma se non fai le storie, o le fai male, le richieste comunque non arrivano, perché sono loro a convertire chi entra nel profilo.</span>
+        <span class="pezzo-stato">Tocca se ce l'hai</span></button></li>
+    </ul>
+    <p class="esito-pezzi asse" id="pezzi-esito" role="status">Instagram o funziona o non funziona, la mezza misura non esiste: se lo fai al 10 per cento non funziona.</p>
+  </div>
+</section>
+
+<!-- ============ PER CHI ============ -->
+<section class="per-chi-sezione scuro-2" aria-labelledby="perchi-titolo">
+  <div class="griglia">
+    <h2 id="perchi-titolo" class="titolo-sezione asse">Per chi è, e per chi no</h2>
+    <div class="due-colonne asse">
+      <div>
+        <h3>È per te se</h3>
+        <ul role="list">
+          <li>progetti o costruisci: architetto, ingegnere, geometra, interior designer, impresa edile o di ristrutturazione</li>
+          <li>i clienti ti arrivano quasi solo dal passaparola, quindi aspetti e non sai quando arriva il prossimo</li>
+          <li>vuoi imparare a farlo tu, quindi ci metti la faccia e il tuo modo di lavorare</li>
+          <li>puoi dedicarci del tempo ogni settimana, almeno all'inizio, poi chiaramente scende</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Non è per te se</h3>
+        <ul role="list">
+          <li>cerchi qualcuno che ti faccia i contenuti e li butti dentro</li>
+          <li>ti interessano i follower e i mi piace, perché io quando vado a misurare misuro in richieste e in clienti</li>
+          <li>vuoi il risultato garantito senza lavorarci</li>
+          <li>lavori fuori dall'edilizia</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== MARQUEE ===== -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Contenuti nella tua voce</span><i>✦</i>
-    <span>Pubblicità gestita da noi</span><i>✦</i>
-    <span>Storie che fanno agire</span><i>✦</i>
-    <span>Richieste in direct, non like</span><i>✦</i>
-    <span>Strategia ogni settimana, 1-1</span><i>✦</i>
-    <span>Contenuti nella tua voce</span><i>✦</i>
-    <span>Pubblicità gestita da noi</span><i>✦</i>
-    <span>Storie che fanno agire</span><i>✦</i>
-    <span>Richieste in direct, non like</span><i>✦</i>
-    <span>Strategia ogni settimana, 1-1</span><i>✦</i>
+<!-- ============ LA PROVA: LO STUDIO ============ -->
+<section class="studio" id="studio" aria-labelledby="studio-titolo">
+  <div class="griglia">
+    <h2 id="studio-titolo" class="titolo-sezione asse">La prova è il mio studio</h2>
+    <p class="testo-grande asse">Il metodo che ti insegno lo usiamo prima di tutto noi, nel mio studio di progettazione, amstudio, che lavora con chi ristruttura e costruisce casa: quindi ogni post parte da un problema di chi deve fare casa, la pubblicità è accesa ogni mese da settembre 2024 e le storie escono ogni giorno.</p>
   </div>
-</div>
+  <div class="mosaico">
+    <figure class="t-profilo"><div class="telefono"><img src="images/studio-profilo.webp" width="900" height="1788" loading="lazy" alt="Il profilo Instagram del mio studio visto dal telefono: foto, descrizione e gli ultimi nove post"></div><figcaption>Il profilo del mio studio, visto dal telefono il 16 dicembre 2026.</figcaption></figure>
+    <div class="t-numero"><strong>15.822</strong><span>visite al profilo dello studio in 30 giorni</span></div>
+    <div class="t-numero t-chiaro"><strong>16 su 100</strong><span>di chi entra nel profilo poi segue. Ai clienti diamo come obiettivo 10.</span></div>
+    <figure class="t-foto"><img src="images/cantiere-rudere.webp" width="1536" height="2048" loading="lazy" alt="Un rudere in ristrutturazione seguito dal mio studio"><figcaption>Un rudere in ristrutturazione.</figcaption></figure>
+    <figure class="t-campagna"><img src="images/studio-campagna.webp" width="1100" height="472" loading="lazy" alt="Una campagna del mio studio nel report di settembre 2026, con le spese coperte"><figcaption>Una campagna del mio studio nel report di settembre 2026, spese coperte.</figcaption></figure>
+    <figure class="t-foto2"><img src="images/cantiere-interno.webp" width="1536" height="2048" loading="lazy" alt="Un interno in lavorazione seguito dal mio studio"><figcaption>Un interno in lavorazione.</figcaption></figure>
+    <figure class="t-foto3"><img src="images/cantiere-casa.webp" width="1536" height="2048" loading="lazy" alt="Una casa in costruzione seguita dal mio studio"><figcaption>Una casa in costruzione.</figcaption></figure>
+  </div>
+  <p class="fonte griglia-stretta">Numeri letti da Meta il 15 dicembre 2026: visite e follower nuovi dal 14 novembre al 13 dicembre 2026.</p>
+</section>
 
-<!-- ===== PROBLEMA ===== -->
-<section id="problema">
-  <div class="container">
-    <div class="reveal">
-      <h2 class="section-title">Bravo nel tuo lavoro. <span class="accent">Invisibile</span> online.</h2>
-      <p class="section-intro">Se ti riconosci in almeno due di questi punti, il tuo personal brand oggi non sta lavorando per te.</p>
+<!-- ============ AFFIANCAMENTO ============ -->
+<section class="affiancamento chiaro" id="affiancamento" aria-labelledby="aff-titolo">
+  <div class="griglia">
+    <h2 id="aff-titolo" class="titolo-sezione asse">L'affiancamento: sei mesi, uno a uno</h2>
+    <p class="testo-grande asse">È un affiancamento uno a uno, non è un corso. La pubblicità la gestiamo noi e i contenuti li fai tu, perché nessuno conosce il tuo lavoro meglio di te, quindi alla fine dei sei mesi sai farlo da solo.</p>
+    <div class="nota-lato nota-lato-forte">
+      <p>Prendo al massimo 3 nuovi percorsi al mese, perché ognuno lo seguiamo davvero.</p>
     </div>
-    <div class="pas-grid reveal reveal-d1">
-      <ul class="pas-problems">
-        <li>Pubblichi quando ti ricordi, e non cambia niente: qualche like dei colleghi, zero richieste.</li>
-        <li>Competitor meno bravi di te hanno più clienti, perché si raccontano meglio.</li>
-        <li>Dipendi dal passaparola: quando gira lavori, quando si ferma sei scoperto.</li>
-        <li>Hai delegato a un'agenzia generalista: contenuti carini, voce non tua, risultati zero.</li>
-        <li>Il tempo per i contenuti non ce l'hai. Il lavoro vero viene sempre prima.</li>
+    <div class="ricevi asse">
+      <h3>Cosa ricevi</h3>
+      <ul role="list">
+        <li>Una call ogni settimana, più WhatsApp e una cartella condivisa</li>
+        <li>La strategia: il tuo cliente, la tua offerta, il piano dei contenuti e delle storie</li>
+        <li>Il modello per fare i contenuti, e lo studio grafico del tuo profilo</li>
+        <li>La pubblicità gestita da noi; il budget lo paghi tu direttamente a Meta</li>
+        <li>Il metodo per le call con i tuoi clienti, per capire prima chi è in target</li>
+        <li>Gli strumenti per i contenuti, intelligenza artificiale compresa, già inclusi</li>
       </ul>
-      <div class="pas-solution">
-        <h3>Il problema non è quanto pubblichi.<br><span class="accent">È che non hai un sistema.</span></h3>
-        <p>Il passaparola non è una strategia: è una conseguenza. E un profilo curato, da solo, non converte.</p>
-        <p>Un personal brand che porta clienti si regge su tre pezzi che lavorano insieme. Se ne manca uno, il funnel è rotto:</p>
-        <ul class="check-list">
-          <li>Contenuti nella tua voce, pubblicati con costanza</li>
-          <li>Storie che trasformano chi ti segue in richieste</li>
-          <li>Pubblicità che ti mette davanti alle persone giuste</li>
-        </ul>
-      </div>
+    </div>
+    <div class="tappe asse">
+      <h3>Come vanno i sei mesi</h3>
+      <ol role="list">
+        <li><strong>Analisi.</strong> Il tuo profilo, il tuo cliente ideale, i primi post.</li>
+        <li><strong>Pubblicità.</strong> Sponsorizziamo i contenuti migliori e impari le storie.</li>
+        <li><strong>Formati.</strong> Video dei progetti, prima e dopo, i primi numeri letti insieme.</li>
+        <li><strong>Richieste.</strong> Come rispondere, capire chi è in target, non regalare il progetto.</li>
+        <li><strong>Autonomia.</strong> Leggi la pubblicità da solo e quindi decidi tu come proseguire.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="materiali griglia">
+    <p class="nota-lato">Tre pezzi dei materiali veri, presi dal lavoro con i clienti: chiaramente è una piccolissima parte, il resto lo costruiamo sul tuo studio.</p>
+    <figure class="mat mat-a asse"><img src="images/mat-analisi-v2.webp" width="1200" height="204" loading="lazy" alt="Un pezzo dell'analisi preliminare di un cliente"><figcaption>L'analisi preliminare di un cliente: un pezzo dell'elenco.</figcaption></figure>
+    <figure class="mat mat-b"><img src="images/mat-stato.webp" width="1200" height="234" loading="lazy" alt="Il registro delle call con i compiti del cliente e i nostri"><figcaption>Il registro delle call: compiti tuoi e compiti nostri, ogni settimana.</figcaption></figure>
+    <figure class="mat mat-c"><img src="images/mat-calendario.webp" width="1200" height="559" loading="lazy" alt="Il foglio con cui si segue ogni contenuto"><figcaption>Il foglio con cui segui ogni contenuto, da scrivere a pubblicato.</figcaption></figure>
+  </div>
+  <div class="griglia">
+    <div class="azione asse">
+      <a class="bottone" href="#prenota" data-cta data-servizio="Affiancamento">Prenota la call gratuita</a>
+      <p class="sotto-bottone">Il prezzo te lo dico io in call, perché prima devo capire da dove parti e quindi quale percorso ti serve davvero.</p>
     </div>
   </div>
 </section>
 
-<!-- ===== SERVIZI ===== -->
-<section id="servizi">
-  <div class="container">
-    <div class="reveal">
-      <h2 class="section-title">Quattro modi di <span class="accent">lavorare insieme.</span></h2>
-      <p class="section-intro">Il percorso completo di affiancamento, la call privata con Giacomo, il consulente virtuale, o la pubblicit&agrave; gestita da noi. L'investimento lo definiamo in call, in base al punto di partenza.</p>
-    </div>
-
-    <div class="services-grid reveal reveal-d1">
-
-      <!-- SERVIZIO 1 — AFFIANCAMENTO (FEATURED) — tutta la card apre la pagina -->
-      <a class="service-card service-card-featured" id="affiancamento" href="affiancamento.html" aria-label="Affiancamento: apri la pagina del servizio">
-        <div class="service-badge">Il percorso completo</div>
-        <div class="service-tag">Affiancamento · 6 mesi</div>
-        <h3 class="service-name">Affiancamento</h3>
-        <p class="service-tagline">Ti affianchiamo per 6 mesi. <span class="accent">Tutto il sistema</span>, tutto incluso.</p>
-        <ul class="service-features">
-          <li><strong>Al tuo fianco</strong> per 6 mesi, 1-1</li>
-          <li>Ti insegniamo <strong>modello, processo e strategia</strong> dei contenuti</li>
-          <li><strong>Call settimanale</strong> di strategia</li>
-          <li>Gestione completa delle <strong>campagne pubblicitarie</strong></li>
-          <li>Setup del brand e <strong>calibratura della tua voce</strong></li>
-          <li>Inclusi i nostri tool per creare i contenuti</li>
-        </ul>
-        <span class="service-go" aria-hidden="true"><span class="go-circle">&rarr;</span></span>
-      </a>
-
-      <!-- SERVIZIO 2 — CONSULENZA (call singola) -->
-      <a class="service-card" id="consulenza" href="consulenza.html" aria-label="Consulenza: apri la pagina del servizio">
-        <div class="service-tag">Call privata con Giacomo</div>
-        <h3 class="service-name">Consulenza</h3>
-        <p class="service-tagline">Una call privata, un problema specifico, <span class="accent">una soluzione</span>.</p>
-        <ul class="service-features">
-          <li><strong>1-1 con Giacomo, in privato</strong>: nessun corso, nessun gruppo</li>
-          <li>Un <strong>problema specifico</strong>: preventivi, profilo, contenuti o pubblicit&agrave;</li>
-          <li>Lo analizziamo insieme e <strong>sistemiamo quello che ti blocca</strong></li>
-          <li>Esci con un <strong>metodo da applicare subito</strong></li>
-          <li>Senza percorso: una call sola, quando ti serve</li>
-        </ul>
-        <span class="service-go" aria-hidden="true"><span class="go-circle">&rarr;</span></span>
-      </a>
-
-      <!-- SERVIZIO 3 — CONSULTING.AI -->
-      <a class="service-card" id="consulting-ai" href="consulting-ai.html" aria-label="Consulting.AI: apri la pagina del servizio">
-        <div class="service-tag">Abbonamento annuale</div>
-        <h3 class="service-name">Consulting.AI</h3>
-        <p class="service-tagline">Il consulente virtuale <span class="accent">sempre con te</span>.</p>
-        <ul class="service-features">
-          <li>Ti guida su <strong>post e storie</strong>: cosa pubblicare e come, per la tua nicchia</li>
-          <li>Ti <strong>insegna la pubblicit&agrave;</strong>, passo passo</li>
-          <li>Ti prepara a <strong>gestire le call</strong> con i potenziali clienti</li>
-          <li>Analisi costruite su contenuti reali della tua nicchia</li>
-          <li>Nessun collegamento a Instagram: zero rischi per il profilo</li>
-        </ul>
-        <span class="service-go" aria-hidden="true"><span class="go-circle">&rarr;</span></span>
-      </a>
-
-      <!-- SERVIZIO 4 — GESTIONE CAMPAGNE -->
-      <a class="service-card" id="gestione-campagne" href="gestione-campagne.html" aria-label="Gestione Campagne: apri la pagina del servizio">
-        <div class="service-tag">Pacchetto annuale</div>
-        <h3 class="service-name">Gestione Campagne</h3>
-        <p class="service-tagline">La tua pubblicit&agrave; <span class="accent">la gestiamo noi</span>, tutto l'anno.</p>
-        <ul class="service-features">
-          <li><strong>Gestione completa</strong> delle campagne: account, pubblico, budget</li>
-          <li>Messaggio costruito sui <strong>problemi dei tuoi clienti</strong></li>
-          <li>Pubblico <strong>in target</strong>, niente click a caso</li>
-          <li>Risultati chiari: sai <strong>cosa ti sta portando</strong>, ogni mese</li>
-          <li>Per chi vuole la pubblicit&agrave; in mani esperte, senza pensarci</li>
-        </ul>
-        <span class="service-go" aria-hidden="true"><span class="go-circle">&rarr;</span></span>
-      </a>
-
+<!-- ============ ALTRI SERVIZI ============ -->
+<section class="servizi chiaro-2" aria-labelledby="servizi-titolo">
+  <div class="griglia">
+    <h2 id="servizi-titolo" class="titolo-sezione asse">Se ti serve un pezzo solo</h2>
+    <p class="nota-lato">Quale ti serve lo capiamo insieme in call, e magari il consiglio è proprio di partire da qui.</p>
+    <div class="servizi-righe asse">
+      <article id="consulenza">
+        <h3>Consulenza singola</h3>
+        <p>Una call privata con me, uno a uno, su un problema preciso: il profilo, i contenuti, la pubblicità o i preventivi, quindi esci sapendo cosa fare sul tuo caso senza iniziare un percorso.</p>
+      </article>
+      <article id="pubblicita">
+        <h3>Gestione della pubblicità</h3>
+        <p>Le campagne le gestiamo noi tutto l'anno: sponsorizziamo i tuoi contenuti migliori con obiettivo visite al profilo e ogni mese ricevi il report, quindi sai cosa funziona e cosa si cambia.</p>
+      </article>
+      <article id="ia">
+        <h3>Coaching sull'intelligenza artificiale per architetti</h3>
+        <p>L'intelligenza artificiale è una leva, non la magia, e senza metodo ti restituisce contenuti banali, quindi ti insegniamo a usarla perché scriva con la tua voce e ti aiuti con post, storie, pubblicità e call con i clienti, per tutto l'anno.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ===== METODO / IL PERCORSO ===== -->
-<section id="metodo">
-  <div class="container">
-    <div class="reveal">
-      <h2 class="section-title">Dentro l'affiancamento: <span class="accent">i 4 pilastri.</span></h2>
-      <p class="section-intro">Il percorso principale, quello che copre tutto il sistema: 6 mesi al tuo fianco. Ecco su cosa si regge:</p>
+<!-- ============ RISULTATI ============ -->
+<section class="risultati" id="clienti" aria-labelledby="ris-titolo">
+  <div class="griglia">
+    <h2 id="ris-titolo" class="titolo-sezione asse">Cosa è cambiato per chi abbiamo affiancato</h2>
+  </div>
+  <div class="storia griglia">
+    <div class="lettera" style="grid-column:var(--asse) / -1">
+      <p class="lettera-apertura">Già dai primi mesi dell'affiancamento ho iniziato a vedere le richieste.</p>
+      <p>Era partito senza un cliente suo, cioè nella sua zona non aveva mai trovato nessuno, e nell'intervista racconta cosa abbiamo fatto insieme e cosa è cambiato.</p>
+      <p>«[…] si è elevata la qualità dei clienti che mi contattavano.»</p>
+      <p>«Prima magari con 5 progetti arrivavo a un certo tipo di fatturato, adesso con la metà dei progetti riesco a superarlo.»</p>
+      <p class="firma">Architetto<br><span>nell'intervista che gli ho fatto</span></p>
     </div>
-
-    <div class="steps reveal reveal-d1">
-      <div class="step">
-        <div class="step-number">01</div>
-        <h3>Call settimanale</h3>
-        <p>Ogni settimana lavoriamo insieme sulla parte da imprenditore: strategia, offerta, priorità, come gestire le richieste che arrivano. È qui che si smette di improvvisare.</p>
-        <span class="duration">Ogni settimana, 1-1</span>
-      </div>
-      <div class="step">
-        <div class="step-number">02</div>
-        <h3>Pubblicità gestita</h3>
-        <p>Le campagne le gestiamo noi: account, pubblico, budget. È la distribuzione che trasforma i contenuti in richieste, e non la lasciamo al caso.</p>
-        <span class="duration">Gestione completa</span>
-      </div>
-      <div class="step">
-        <div class="step-number">03</div>
-        <h3>Brand e voce</h3>
-        <p>Setup del brand e calibratura della tua voce: come ti presenti, cosa ti rende diverso da chi costa meno, come lo dici. Prima si sistema il messaggio, poi si spinge.</p>
-        <span class="duration">Dal primo giorno</span>
-      </div>
-      <div class="step">
-        <div class="step-number">04</div>
-        <h3>Il metodo dei contenuti</h3>
-        <p>Ti insegniamo modello e processo per contenuti che portano richieste. E per andare veloce ci sono anche i nostri tool: preparano i contenuti nella tua voce, tu approvi e ci metti la faccia.</p>
-        <span class="duration">Metodo + tool inclusi</span>
-      </div>
+  </div>
+  <div class="caso griglia">
+    <div class="caso-testo asse">
+      <h3>Un'architetta da sola, ristrutturazioni complete</h3>
+      <p>Le arrivavano richieste molto diverse tra loro e magari le filtrava tardi, quando aveva già perso tempo in call, sopralluoghi e preventivi. Quindi abbiamo lavorato sul posizionamento, sulle domande per filtrare prima della call e sulle campagne, e finiti i 6 mesi ha continuato con noi solo per la gestione della pubblicità.</p>
+      <blockquote><p>«Sono contenta che chi è entrato è entrato perché è in target.»</p><footer>In call, nel primo mese di gestione della pubblicità</footer></blockquote>
     </div>
-
-    <div class="price-card reveal reveal-d2">
-      <div class="price-badge">Affiancamento · 6 mesi</div>
-      <div>
-        <h3>Tutto incluso, niente sorprese in corso d'opera.</h3>
-        <ul class="price-includes">
-          <li>Al tuo fianco, 1-1, per 6 mesi</li>
-          <li>Call settimanale di strategia</li>
-          <li>Gestione completa delle campagne pubblicitarie</li>
-          <li>Setup del brand e calibratura della tua voce</li>
-          <li>Inclusi i nostri tool per creare i contenuti</li>
-        </ul>
-      </div>
-      <div class="price-box">
-        <span class="price-label">Investimento</span>
-        <span class="price-value" style="font-size: clamp(28px, 3vw, 38px); line-height: 1.15;">Definito in call</span>
-        <span class="price-period">in base al punto di partenza della tua attivit&agrave;</span>
-        <p class="price-note">Percorso semestrale rinnovabile, rateizzazione da concordare. Il budget pubblicitario è a parte: lo decidi tu.</p>
-        <a href="#candidatura" class="btn btn-primary">Candidati alla call <span class="arrow">→</span></a>
-      </div>
-    </div>
+    <figure class="caso-report"><img src="images/caso-architetta-report.webp" width="1000" height="459" loading="lazy" alt="Il report campagne dell'architetta: 5.284 visite al profilo, più 28 per cento sul mese prima"><figcaption>Dal suo report campagne, 24 ottobre - 22 novembre 2026. Nome e spese coperti.</figcaption></figure>
+  </div>
+  <div class="griglia">
+    <h3 class="messaggi-titolo asse">I messaggi che ci mandano</h3>
+    <p class="nota-lato">Sono messaggi veri: chiaramente nomi e dati li abbiamo coperti, quindi sotto alcuni trovi solo il mestiere di chi l'ha scritto.</p>
+  </div>
+  <div class="messaggi">
+    <figure><img src="images/wa-lavoro.webp" width="900" height="1087" loading="lazy" alt="Messaggio di un cliente: è entrato un lavoro"></figure>
+    <figure><img src="images/msg-044.webp" width="760" height="315" loading="lazy" alt="Messaggio di un architetto"><figcaption>Architetto</figcaption></figure>
+    <figure><img src="images/msg-116.webp" width="760" height="1119" loading="lazy" alt="Messaggio di un'interior designer"><figcaption>Interior designer</figcaption></figure>
+    <figure><img src="images/wa-preventivo.webp" width="900" height="603" loading="lazy" alt="Messaggio di un cliente su un preventivo"></figure>
+    <figure><img src="images/msg-017.webp" width="750" height="460" loading="lazy" alt="Messaggio di un geometra"><figcaption>Geometra</figcaption></figure>
+    <figure><img src="images/msg-134.webp" width="760" height="653" loading="lazy" alt="Messaggio di un architetto"><figcaption>Architetto</figcaption></figure>
+    <figure class="extra"><img src="images/wa-sopralluogo.webp" width="900" height="633" loading="lazy" alt="Messaggio di un cliente su un sopralluogo"></figure>
+    <figure class="extra"><img src="images/msg-078.webp" width="760" height="637" loading="lazy" alt="Messaggio di un cliente"></figure>
+    <figure class="extra"><img src="images/wa-storia.webp" width="900" height="613" loading="lazy" alt="Messaggio di un cliente sulle storie"></figure>
+    <figure class="extra"><img src="images/msg-090.webp" width="760" height="461" loading="lazy" alt="Messaggio di un cliente"></figure>
+    <figure class="extra"><img src="images/wa-fattibilita.webp" width="900" height="478" loading="lazy" alt="Messaggio di un cliente su uno studio di fattibilità"></figure>
+    <figure class="extra"><img src="images/msg-099.webp" width="668" height="990" loading="lazy" alt="Messaggio di un cliente"></figure>
+    <figure class="extra"><img src="images/msg-143.webp" width="760" height="503" loading="lazy" alt="Messaggio di un cliente"></figure>
+    <figure class="extra"><img src="images/wa-dire-di-no.webp" width="900" height="511" loading="lazy" alt="Messaggio di un cliente che ha imparato a dire di no"></figure>
+    <figure class="extra"><img src="images/msg-117.webp" width="686" height="657" loading="lazy" alt="Messaggio di un cliente"></figure>
+    <figure class="extra"><img src="images/msg-079.webp" width="760" height="314" loading="lazy" alt="Messaggio di un cliente"></figure>
+    <figure class="extra"><img src="images/msg-190.webp" width="760" height="754" loading="lazy" alt="Messaggio di un cliente"></figure>
+  </div>
+  <div class="griglia">
+    <button type="button" class="link-testo asse" id="altri-messaggi" aria-expanded="false">Vedi gli altri 11 messaggi</button>
+    <p class="fonte asse">Chiaramente i risultati dipendono da dove parti e da quanto ci lavori: nessun guadagno è garantito.</p>
+    <div class="azione asse"><a class="bottone" href="#prenota" data-cta>Prenota la call gratuita</a></div>
   </div>
 </section>
 
-<!-- ===== IL CERVELLO (motore proprietario + anti-agenzia) ===== -->
-<section id="cervello">
-  <div class="container">
-    <div class="reveal">
-      <h2 class="section-title">Non siamo la solita <span class="accent">agenzia social.</span></h2>
-      <p class="section-intro">L'agenzia ti affitta le mani: pubblica al posto tuo con una voce che non è la tua, e quando smetti di pagare resta il nulla. Noi facciamo il contrario: ti insegniamo un metodo che resta tuo — un modello, un processo, una strategia. Funziona così:</p>
-    </div>
-    <div class="onboarding reveal reveal-d1">
-      <div class="onboarding-step">
-        <div class="step-number">1 · Impari il modello</div>
-        <h3 style="font-family:'Futura',sans-serif; font-size:22px; font-weight:700; margin-bottom:14px; letter-spacing:-0.5px;">Contenuti che portano richieste</h3>
-        <p style="font-size:15px; color:var(--text-strong); line-height:1.65;">Ti insegniamo come si costruisce un contenuto che lavora: il gancio, la struttura, l'errore da non fare. Un processo replicabile, non ispirazione.</p>
-      </div>
-      <div class="onboarding-step">
-        <div class="step-number">2 · Impari la strategia</div>
-        <h3 style="font-family:'Futura',sans-serif; font-size:22px; font-weight:700; margin-bottom:14px; letter-spacing:-0.5px;">Cosa pubblicare, quando e perché</h3>
-        <p style="font-size:15px; color:var(--text-strong); line-height:1.65;">Piano editoriale, storie, pubblicità: capisci cosa stai facendo e perché lo stai facendo. Smetti di pubblicare a caso.</p>
-      </div>
-      <div class="onboarding-step">
-        <div class="step-number">3 · I tool fanno il lavoro manuale</div>
-        <h3 style="font-family:'Futura',sans-serif; font-size:22px; font-weight:700; margin-bottom:14px; letter-spacing:-0.5px;">10+ ore a settimana tornano al lavoro vero</h3>
-        <p style="font-size:15px; color:var(--text-strong); line-height:1.65;">Per andare veloce ci sono anche i nostri strumenti, Cervello compreso: preparano i contenuti nella tua voce, tu approvi e ci metti la faccia. Un aiuto in più, non il punto del servizio.</p>
-      </div>
-    </div>
+<!-- ============ DOMANDE ============ -->
+<section class="domande" aria-labelledby="dom-titolo">
+  <div class="domande-testa"><h2 id="dom-titolo" class="titolo-sezione">Le domande che mi fate in call</h2></div>
+  <div class="bande">
+    <details open><summary>Non ho tempo per fare contenuti</summary><div><p>Ci sono degli schemi, quindi le idee per 6, 8, 10 contenuti le trovi in una volta sola, e chiaramente il tempo all'inizio ci vuole, poi scende. E l'alternativa qual è? Continuare a lavorare solo col passaparola.</p></div></details>
+    <details><summary>Mi fate voi i contenuti?</summary><div><p>No: sarebbe più facile per noi farti i contenuti e buttarli dentro, ma non funziona, quindi ti insegniamo a farli, perché nessuno conosce il tuo lavoro meglio di te.</p></div></details>
+    <details><summary>La pubblicità l'ho già provata e non ha funzionato</summary><div><p>Se ti sono arrivati tanti contatti fuori target vuol dire che le persone le hai raggiunte, quindi va impostata in un altro modo: noi sponsorizziamo i contenuti migliori con obiettivo visite al profilo, e poi sono le storie a convertire.</p></div></details>
+    <details><summary>Non voglio fare il pagliaccio sui social</summary><div><p>L'immagine non va cambiata, ogni mio cliente ha un'identità diversa, e magari quella che ti sembra una cosa finta è una considerazione da tecnico: immagina di essere una persona che eredita una casa e non sa da dove partire, quel contenuto per lei è utile.</p></div></details>
+    <details><summary>Funziona anche per un'impresa edile?</summary><div><p>Sì, perché praticamente il percorso di chi ti scrive è lo stesso: un contenuto che parte dal suo problema, il tuo profilo, le storie, il messaggio. Cambiano il cliente e chiaramente i problemi da raccontare.</p></div></details>
+    <details><summary>Quanto dura l'affiancamento?</summary><div><p>Sei mesi, e alla fine sei autonomo; poi magari, se vuoi, continuiamo insieme per crescere ancora, con un altro percorso oppure solo con la gestione della pubblicità.</p></div></details>
+    <details><summary>Quanto costa?</summary><div><p>Il prezzo te lo dico io in call, dopo aver capito da dove parti e quale servizio ti serve davvero, e comunque il budget della pubblicità è a parte e lo paghi tu direttamente a Meta.</p></div></details>
+    <details><summary>Mi garantite i clienti?</summary><div><p>No. Ora, se lavoriamo bene i risultati si ottengono, ma dipende da dove parti e da quanto ci lavori, e quando vado a misurare io misuro in clienti: non dico follower, non dico mi piace.</p></div></details>
   </div>
 </section>
 
-<!-- ===== COME FUNZIONA ===== -->
-<section id="come-funziona">
-  <div class="container">
-    <div class="reveal">
-      <h2 class="section-title">Come si parte, <span class="accent">in concreto.</span></h2>
-    </div>
-    <div class="onboarding reveal reveal-d1">
-      <div class="onboarding-step">
-        <div class="step-number">Passo 1</div>
-        <h3 style="font-family:'Futura',sans-serif; font-size:22px; font-weight:700; margin-bottom:14px; letter-spacing:-0.5px;">Call conoscitiva</h3>
-        <p style="font-size:15px; color:var(--text-strong); line-height:1.65;">15 minuti. Capiamo la tua nicchia, da dove parti e se possiamo aiutarti davvero. Se non fai per noi, te lo diciamo. Gratuita, senza vendita forzata.</p>
-      </div>
-      <div class="onboarding-step">
-        <div class="step-number">Passo 2</div>
-        <h3 style="font-family:'Futura',sans-serif; font-size:22px; font-weight:700; margin-bottom:14px; letter-spacing:-0.5px;">Setup della prima settimana</h3>
-        <p style="font-size:15px; color:var(--text-strong); line-height:1.65;">Impostiamo insieme brand, profilo e campagne, e prepariamo gli strumenti per i contenuti. Bastano 30 minuti guidati: se qualcosa si inceppa, lo sistemiamo noi.</p>
-      </div>
-      <div class="onboarding-step">
-        <div class="step-number">Passo 3</div>
-        <h3 style="font-family:'Futura',sans-serif; font-size:22px; font-weight:700; margin-bottom:14px; letter-spacing:-0.5px;">A regime</h3>
-        <p style="font-size:15px; color:var(--text-strong); line-height:1.65;">Contenuti ogni settimana nella tua voce, call di strategia, pubblicità attiva. Da lì il personal brand inizia a lavorare per te.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== PER CHI È ===== -->
-<section id="per-chi">
-  <div class="container">
-    <div class="reveal">
-      <h2 class="section-title">Per chi è. <span class="accent">E per chi no.</span></h2>
-      <p class="section-intro">Prendiamo massimo 3 nuovi percorsi al mese: la call serve a capire se sei tra questi.</p>
-    </div>
-    <div class="fit-grid reveal reveal-d1">
-      <div class="fit-col fit-yes">
-        <h3>Fa per te se…</h3>
-        <ul>
-          <li>Vendi un servizio: professionista, consulente, libero professionista, titolare di studio o d'impresa</li>
-          <li>Sei disposto a metterci la faccia: il personal brand è la tua faccia</li>
-          <li>Hai un budget anche per la pubblicità, non solo per la consulenza</li>
-          <li>Vuoi richieste di clienti, non applausi dei colleghi</li>
-        </ul>
-      </div>
-      <div class="fit-col fit-no">
-        <h3>Non fa per te se…</h3>
-        <ul>
-          <li>Cerchi follower e like: noi lavoriamo per le richieste</li>
-          <li>Pensi che l'IA faccia tutto da sola mentre tu non tocchi niente</li>
-          <li>Non vuoi usare uno strumento sul tuo computer, nemmeno guidato</li>
-          <li>Ti aspetti risultati garantiti in 30 giorni: chi te li promette, mente</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== RISULTATI ===== -->
-<section id="risultati">
-  <div class="container">
-    <div class="reveal">
-      <h2 class="section-title">Cosa cambia davvero <span class="accent">quando funziona.</span></h2>
-      <p class="section-intro">Non promesse, non case history inventate. Messaggi reali ricevuti dai professionisti che abbiamo affiancato.</p>
-    </div>
-
-    <div class="testi-grid reveal reveal-d1">
-      <figure class="testi-screen">
-        <div class="testi-amount">9.000&euro; firmato</div>
-        <div class="testi-screen-img">
-          <img src="images/feedback-9000.jpg" alt="Screenshot WhatsApp: lavoro da 9.000€ chiuso in 10 giorni" loading="lazy" />
-        </div>
-        <figcaption>Da follower Instagram a cliente pagante in <strong>10 giorni</strong>. Cliente da Cagliari, mai vista prima.</figcaption>
-      </figure>
-
-      <figure class="testi-screen">
-        <div class="testi-amount">5.800&euro; firmato</div>
-        <div class="testi-screen-img">
-          <img src="images/feedback-5800.jpg" alt="Screenshot WhatsApp: preventivo firmato 5.800€" loading="lazy" />
-        </div>
-        <figcaption>Preventivo firmato dopo la call. <strong>Niente pi&ugrave; clienti che spariscono</strong> dopo il primo incontro.</figcaption>
-      </figure>
-
-      <figure class="testi-screen">
-        <div class="testi-amount">Lead da IG</div>
-        <div class="testi-screen-img">
-          <img src="images/feedback-leadig.jpg" alt="Screenshot WhatsApp: nuovo cliente conosciuto tramite Instagram" loading="lazy" />
-        </div>
-        <figcaption>Nuovi clienti che <strong>chiamano loro</strong>. Niente pi&ugrave; chiamate a freddo n&eacute; rincorse.</figcaption>
-      </figure>
-
-      <figure class="testi-screen">
-        <div class="testi-amount">Affiancamento</div>
-        <div class="testi-screen-img">
-          <img src="images/feedback-affiancamento.jpg" alt="Screenshot WhatsApp: testimonianza sull'affiancamento" loading="lazy" />
-        </div>
-        <figcaption>L'autorit&agrave; per <strong>dire di no</strong> ai lavori che non portano valore. Non ha prezzo.</figcaption>
-      </figure>
-
-      <figure class="testi-screen">
-        <div class="testi-amount">Nuova richiesta</div>
-        <div class="testi-screen-img">
-          <img src="images/feedback-fattibilita.jpg" alt="Screenshot WhatsApp: nuova richiesta di lavoro" loading="lazy" />
-        </div>
-        <figcaption>Richieste che entrano <strong>ogni settimana</strong>. Da pipeline vuota ad agenda piena.</figcaption>
-      </figure>
-
-      <figure class="testi-screen">
-        <div class="testi-amount">Cliente da una storia</div>
-        <div class="testi-screen-img">
-          <img src="images/feedback-storia.jpg" alt="Screenshot WhatsApp: cliente arrivato da una storia Instagram" loading="lazy" />
-        </div>
-        <figcaption>Una singola storia &rarr; un cliente reale. <strong>Ogni contenuto pubblicato lavora per te</strong>.</figcaption>
+<!-- ============ PRENOTA ============ -->
+<section class="prenota" id="prenota" aria-labelledby="pren-titolo">
+  <div class="griglia">
+    <div class="prenota-testo">
+      <h2 id="pren-titolo" class="titolo-sezione">Prenota la call gratuita</h2>
+      <ol class="passi" role="list">
+        <li>Rispondi a tre domande e lasci il tuo numero: ci vuole un minuto.</li>
+        <li>Ti scriviamo su WhatsApp entro un giorno lavorativo, quindi fissiamo insieme l'orario.</li>
+        <li>In call, su Zoom, guardiamo insieme il tuo profilo e ti dico chiaramente se e come posso aiutarti.</li>
+      </ol>
+      <figure class="nota-giacomo">
+        <img src="images/giacomo.webp" width="1000" height="1249" loading="lazy" alt="Giacomo Bonci">
+        <figcaption>Allora, prima mi racconti la tua situazione e poi guardiamo il profilo, così ti posso dire se posso aiutarti, e se posso aiutarti bene; altrimenti te lo dico chiaramente. <span>Giacomo Bonci</span></figcaption>
       </figure>
     </div>
 
-    <div class="testi-disclaimer reveal reveal-d2">
-      Screenshot autentici di WhatsApp ricevuti dai nostri clienti.<br>
-      I nomi sono stati oscurati per rispetto della privacy (GDPR). I risultati dipendono dal punto di partenza: nessun guadagno &egrave; garantito.
-    </div>
-  </div>
-</section>
-
-<!-- ===== CHI SONO ===== -->
-<section id="chi-sono">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-photo reveal">
-        <img src="images/giacomo-portrait.jpg" alt="Giacomo Bonci, fondatore di Archiconsulting" />
-      </div>
-      <div class="about-content reveal reveal-d1">
-        <h2>Giacomo Bonci.<br>Prima l'ho fatto <span class="highlight">per me</span>.</h2>
-        <p>Il marketing l'ho imparato per necessit&agrave;: far crescere il mio studio senza dipendere dal passaparola. Ha funzionato, e altri professionisti hanno iniziato a chiedermi come.</p>
-        <p>Da l&igrave; &egrave; nata <span class="highlight">Archiconsulting</span>: pi&ugrave; di 50 studi e professionisti affiancati con lo stesso sistema — contenuti nella loro voce, storie che fanno agire, pubblicit&agrave; gestita. Oggi, con il mio team, quel sistema lo abbiamo reso pi&ugrave; veloce grazie all'IA: un Cervello che impara chi sei e scrive come te.</p>
-        <p>Non sono un guru con la Lamborghini a noleggio. Sono uno che questo lavoro lo fa ogni giorno, prima di tutto su se stesso.</p>
-        <p style="margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text);">
-          <a href="https://instagram.com/giacomo_bonci_marketing" target="_blank" rel="noopener" style="color: var(--accent-ink); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px;">@giacomo_bonci_marketing</a>
-          &nbsp;&middot;&nbsp;
-          <a href="mailto:info@archiconsulting.it" style="color: var(--text-strong); text-decoration: none;">info@archiconsulting.it</a>
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FAQ ===== -->
-<section id="faq">
-  <div class="container">
-    <div class="reveal">
-      <h2 class="section-title">Le obiezioni <span class="accent">tipiche.</span> Affrontate.</h2>
-    </div>
-    <div class="faq-list reveal reveal-d1">
-      <details>
-        <summary>I contenuti li scrive l'IA? Non si vedr&agrave; che sono finti?</summary>
-        <p>No, perch&eacute; prima c'&egrave; il metodo: ti insegniamo <strong style="color: var(--accent-ink);">cosa funziona e come si costruisce</strong> un contenuto che porta richieste. I nostri strumenti servono solo a toglierti il lavoro manuale, e partono dalla tua voce — la tua storia, i tuoi clienti, il tuo modo di parlare. Tu leggi, approvi, e ci metti la faccia. La differenza con un testo da assistente si sente alla prima riga.</p>
-      </details>
-      <details>
-        <summary>Non sono pratico col computer. &Egrave; un problema?</summary>
-        <p>No. Il setup lo facciamo <strong style="color: var(--accent-ink);">insieme, guidato</strong>: bastano 30 minuti. E se qualcosa si inceppa, il sistema si corregge chiedendoglielo — o lo sistemiamo noi. L'unico requisito vero &egrave; un PC e la disponibilit&agrave; a usarlo.</p>
-      </details>
-      <details>
-        <summary>Quanto tempo mi richiede?</summary>
-        <p>Siamo onesti: il marketing richiede dedizione, chi ti dice il contrario ti vende aria. Ma il grosso del lavoro manuale — scrivere, impostare, distribuire — lo copre il sistema. A te restano la call settimanale, l'approvazione dei contenuti e, se fai video, la tua faccia davanti alla camera.</p>
-      </details>
-      <details>
-        <summary>Quanto costa?</summary>
-        <p>Dipende dal punto di partenza della tua attivit&agrave; e dal percorso giusto per te: affiancamento completo, Consulting.AI o Gestione Campagne non sono la stessa cosa. Per questo l'investimento lo definiamo <strong style="color: var(--accent-ink);">insieme nella call</strong>, dopo aver capito cosa ti serve davvero. Quello che &egrave; certo: condizioni chiare prima di iniziare e niente sorprese in corso d'opera.</p>
-      </details>
-      <details>
-        <summary>Che differenza c'&egrave; tra i quattro servizi?</summary>
-        <p>L'<strong style="color: var(--accent-ink);">affiancamento</strong> &egrave; il percorso completo di 6 mesi: ti insegniamo modello, processo e strategia dei contenuti, con call settimanale 1-1 e campagne gestite da noi (i nostri tool sono inclusi). La <strong style="color: var(--accent-ink);">consulenza</strong> &egrave; una call privata con Giacomo su un problema specifico: entri col problema, esci con un metodo da applicare subito. <strong style="color: var(--accent-ink);">Consulting.AI</strong> &egrave; il consulente virtuale in abbonamento: ti guida su post, storie, pubblicit&agrave; e call, ma il lavoro operativo resta tuo. <strong style="color: var(--accent-ink);">Gestione Campagne</strong> &egrave; per chi vuole delegare la pubblicit&agrave;: le campagne le gestiamo noi — account, pubblico, budget — e i contenuti restano tuoi. In call capiamo qual &egrave; quello giusto per il tuo momento.</p>
-      </details>
-      <details>
-        <summary>Dopo quanto vedo risultati?</summary>
-        <p>Con pubblicazione costante e pubblicit&agrave; attiva, i primi segnali arrivano tra 2 e 6 mesi. Per questo il percorso &egrave; semestrale: &egrave; il tempo minimo per costruire qualcosa che regge. Chi ti promette risultati in 30 giorni ti sta mentendo.</p>
-      </details>
-      <details>
-        <summary>Che differenza c'&egrave; con un'agenzia social?</summary>
-        <p>L'agenzia pubblica al posto tuo, con una voce che non &egrave; la tua, e quando smetti di pagare resta il nulla. Noi ti insegniamo un <strong style="color: var(--accent-ink);">metodo che resta tuo</strong>: il modello e la strategia li impari in call, la voce &egrave; la tua, gli strumenti restano a supporto. L'obiettivo non &egrave; tenerti dipendente, &egrave; renderti autonomo.</p>
-      </details>
-      <details>
-        <summary>Posso disdire quando voglio?</summary>
-        <p>L'affiancamento &egrave; un patto semestrale e lo dichiariamo subito: 6 mesi sono il minimo per portare risultati veri. Consulting.AI e Gestione Campagne sono abbonamenti annuali: alla scadenza decidi tu se rinnovare, senza vincoli automatici.</p>
-      </details>
-      <details>
-        <summary>Perch&eacute; devo &ldquo;candidarmi&rdquo;? Non vendete e basta?</summary>
-        <p>Perch&eacute; prendiamo <strong style="color: var(--accent-ink);">massimo 3 nuovi percorsi al mese</strong>: l'affiancamento &egrave; un lavoro 1-1 e non si scala all'infinito. Le domande del modulo ci servono per arrivare in call preparati — e per dirti subito, onestamente, se non facciamo al caso tuo.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CANDIDATURA (FORM) ===== -->
-<section id="candidatura">
-  <div class="container">
-    <div class="candidatura-head reveal">
-      <h2 class="section-title">Candidati alla <span class="accent">call gratuita.</span></h2>
-      <p class="section-intro" style="margin-bottom: 0;">Tre domande, un minuto del tuo tempo. Ci servono per arrivare in call preparati. Ti rispondiamo entro 24 ore.</p>
-    </div>
-
-    <form class="form-card reveal reveal-d1" id="candidaturaForm" novalidate>
-      <div class="form-progress" id="formProgress">
-        <span class="form-progress-label" id="progressLabel">Passo 1 di 4</span>
-        <div class="form-progress-bar"><span id="progressFill" style="width: 25%;"></span></div>
-      </div>
-
-      <!-- honeypot anti-spam -->
-      <input type="text" name="_honey" id="honeyField" style="display:none" tabindex="-1" autocomplete="off" />
-
-      <!-- STEP 1: nicchia -->
-      <div class="form-step active" data-step="1">
-        <p class="form-question">In che nicchia lavori?</p>
-        <p class="form-hint">Il tuo mestiere e chi sono i tuoi clienti. Es.: nutrizionista per sportivi, avvocato del lavoro, architetto d'interni…</p>
-        <div class="form-field">
-          <label for="nicchia">La tua nicchia</label>
-          <input type="text" id="nicchia" name="nicchia" placeholder="Es. consulente finanziario per famiglie" autocomplete="off" />
-        </div>
-        <p class="form-error-msg" id="err-1">Scrivi la tua nicchia per continuare.</p>
-        <div class="form-nav">
-          <span></span>
-          <button type="button" class="btn btn-primary" onclick="nextStep(1)">Continua <span class="arrow">→</span></button>
-        </div>
-      </div>
-
-      <!-- STEP 2: profilo avviato -->
-      <div class="form-step" data-step="2">
-        <p class="form-question">Hai gi&agrave; un profilo avviato?</p>
-        <p class="form-hint">Un profilo (Instagram o altro) dove pubblichi per il tuo lavoro, anche senza costanza.</p>
-        <div class="choice-row" id="avviatoRow">
-          <button type="button" class="choice" data-value="Sì" onclick="pickAvviato(this)">S&igrave;</button>
-          <button type="button" class="choice" data-value="No" onclick="pickAvviato(this)">No</button>
-        </div>
-        <div id="daQuantoBlock" style="display:none;">
-          <p class="form-question" style="font-size: 18px; margin-top: 8px;">Da quanto lo porti avanti?</p>
-          <div class="choice-row cols-3" id="daQuantoRow">
-            <button type="button" class="choice" data-value="Meno di 6 mesi" onclick="pickDaQuanto(this)">Meno di 6 mesi</button>
-            <button type="button" class="choice" data-value="Da 6 mesi a 2 anni" onclick="pickDaQuanto(this)">Da 6 mesi a 2 anni</button>
-            <button type="button" class="choice" data-value="Più di 2 anni" onclick="pickDaQuanto(this)">Pi&ugrave; di 2 anni</button>
+    <form class="modulo" id="modulo" novalidate>
+      <div class="modulo-passo" data-passo="1">
+        <p class="modulo-avanzamento">Passo 1 di 2 · tre domande veloci</p>
+        <fieldset>
+          <legend>Che lavoro fai?</legend>
+          <div class="scelte">
+            <label><input type="radio" name="mestiere" value="Architetto" required><span>Architetto</span></label>
+            <label><input type="radio" name="mestiere" value="Ingegnere"><span>Ingegnere</span></label>
+            <label><input type="radio" name="mestiere" value="Geometra"><span>Geometra</span></label>
+            <label><input type="radio" name="mestiere" value="Interior designer"><span>Interior designer</span></label>
+            <label><input type="radio" name="mestiere" value="Impresa edile o di ristrutturazione"><span>Impresa edile o di ristrutturazione</span></label>
+            <label><input type="radio" name="mestiere" value="Altro nell'edilizia"><span>Altro nell'edilizia</span></label>
           </div>
-        </div>
-        <p class="form-error-msg" id="err-2">Rispondi per continuare (e se hai risposto S&igrave;, dicci anche da quanto).</p>
-        <div class="form-nav">
-          <button type="button" class="form-back" onclick="prevStep(2)">← Indietro</button>
-          <button type="button" class="btn btn-primary" onclick="nextStep(2)">Continua <span class="arrow">→</span></button>
-        </div>
+          <p class="errore" id="err-mestiere" hidden>Scegli il tuo lavoro.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Oggi i clienti da dove ti arrivano?</legend>
+          <div class="scelte">
+            <label><input type="radio" name="provenienza" value="Quasi solo passaparola" required><span>Quasi solo passaparola</span></label>
+            <label><input type="radio" name="provenienza" value="Anche da Instagram"><span>Anche da Instagram</span></label>
+            <label><input type="radio" name="provenienza" value="Da altri canali"><span>Da altri canali</span></label>
+          </div>
+          <p class="errore" id="err-provenienza" hidden>Scegli da dove arrivano oggi.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Cosa ti interessa? <span class="facoltativo">(se non lo sai, va bene)</span></legend>
+          <div class="scelte">
+            <label><input type="radio" name="servizio" value="Non lo so ancora" checked><span>Non lo so ancora</span></label>
+            <label><input type="radio" name="servizio" value="Affiancamento"><span>Affiancamento</span></label>
+            <label><input type="radio" name="servizio" value="Consulenza"><span>Consulenza</span></label>
+            <label><input type="radio" name="servizio" value="Gestione pubblicità"><span>Gestione pubblicità</span></label>
+            <label><input type="radio" name="servizio" value="Coaching IA"><span>Coaching IA</span></label>
+          </div>
+        </fieldset>
+        <button type="button" class="bottone bottone-largo" id="f-avanti">Avanti</button>
       </div>
 
-      <!-- STEP 3: servizio di interesse -->
-      <div class="form-step" data-step="3">
-        <p class="form-question">Cosa ti interessa di pi&ugrave;?</p>
-        <p class="form-hint">Se non lo sai ancora, nessun problema: te lo consigliamo noi in call.</p>
-        <div class="choice-row cols-3" id="servizioRow">
-          <button type="button" class="choice" data-value="Affiancamento" onclick="pickServizio(this)">Affiancamento (percorso completo)</button>
-          <button type="button" class="choice" data-value="Consulenza" onclick="pickServizio(this)">Consulenza (call singola)</button>
-          <button type="button" class="choice" data-value="Consulting.AI" onclick="pickServizio(this)">Consulting.AI (consulente virtuale)</button>
-          <button type="button" class="choice" data-value="Gestione Campagne" onclick="pickServizio(this)">Gestione Campagne (pubblicit&agrave; gestita)</button>
-          <button type="button" class="choice" data-value="Non so ancora" onclick="pickServizio(this)">Non so ancora, consigliatemi</button>
+      <div class="modulo-passo" data-passo="2" hidden>
+        <p class="modulo-avanzamento">Passo 2 di 2 · dove ti scriviamo</p>
+        <div class="campo">
+          <label for="f-nome">Nome e cognome</label>
+          <input id="f-nome" name="nome" autocomplete="name" required>
+          <p class="errore" id="err-nome" hidden>Scrivi il tuo nome.</p>
         </div>
-        <p class="form-error-msg" id="err-3">Scegli un'opzione per continuare (anche &ldquo;non so ancora&rdquo; va bene).</p>
-        <div class="form-nav">
-          <button type="button" class="form-back" onclick="prevStep(3)">← Indietro</button>
-          <button type="button" class="btn btn-primary" onclick="nextStep(3)">Continua <span class="arrow">→</span></button>
+        <div class="campo">
+          <label for="f-tel">Numero WhatsApp</label>
+          <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="tel-perche">
+          <p class="aiuto" id="tel-perche">Ti scriviamo lì per fissare la call, niente chiamate a sorpresa.</p>
+          <p class="errore" id="err-tel" hidden>Scrivi un numero valido, anche senza +39.</p>
         </div>
+        <div class="campo">
+          <label for="f-ig">Il tuo profilo Instagram <span class="facoltativo">(facoltativo)</span></label>
+          <input id="f-ig" name="instagram" autocomplete="off" aria-describedby="ig-perche">
+          <p class="aiuto" id="ig-perche">Così lo guardo prima della call.</p>
+        </div>
+        <input type="text" id="f-miele" name="_honey" tabindex="-1" autocomplete="off" class="miele" aria-hidden="true">
+        <input type="hidden" id="f-pezzi" name="pezzi">
+        <p class="privacy">Inviando accetti la <a href="privacy.html">privacy policy</a>. Usiamo i dati solo per ricontattarti.</p>
+        <button class="bottone bottone-largo" type="submit" id="f-invia">Prenota la call gratuita</button>
+        <button type="button" class="link-testo" id="f-indietro">Torna alle domande</button>
       </div>
 
-      <!-- STEP 4: contatti + altre info -->
-      <div class="form-step" data-step="4">
-        <p class="form-question">Ultimo passo: dove ti rispondiamo?</p>
-        <p class="form-hint">Ti scriviamo entro 24 ore per fissare la call di 15 minuti.</p>
-        <div class="form-field">
-          <label for="nome">Nome e cognome</label>
-          <input type="text" id="nome" name="nome" placeholder="Il tuo nome" autocomplete="name" />
-        </div>
-        <div class="form-field">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="nome@esempio.it" autocomplete="email" />
-        </div>
-        <div class="form-field">
-          <label for="instagram">Profilo Instagram <span style="text-transform:none; letter-spacing:0; color:var(--text);">(facoltativo)</span></label>
-          <input type="text" id="instagram" name="instagram" placeholder="@iltuoprofilo" autocomplete="off" />
-        </div>
-        <div class="form-field">
-          <label for="messaggio">Qualcosa che dovremmo sapere? <span style="text-transform:none; letter-spacing:0; color:var(--text);">(facoltativo)</span></label>
-          <textarea id="messaggio" name="messaggio" placeholder="Obiettivi, situazione attuale, dubbi…"></textarea>
-        </div>
-        <p class="form-error-msg" id="err-4">Nome e una email valida servono per risponderti.</p>
-        <div class="form-nav">
-          <button type="button" class="form-back" onclick="prevStep(4)">← Indietro</button>
-          <button type="submit" class="btn btn-primary" id="submitBtn">Invia la candidatura <span class="arrow">→</span></button>
-        </div>
-        <p class="form-privacy">Inviando accetti la nostra <a href="privacy.html" target="_blank">Privacy Policy</a>. Niente spam, niente liste: ti scriviamo solo per la call.</p>
+      <div class="modulo-fatto" id="f-fatto" hidden tabindex="-1">
+        <p class="modulo-fatto-titolo">Fatto, ti scriviamo noi.</p>
+        <p>Entro un giorno lavorativo ti scriviamo su WhatsApp per fissare l'orario della call.</p>
       </div>
-
-      <!-- ESITO -->
-      <div class="form-final" id="formSuccess">
-        <div class="final-icon">✓</div>
-        <h3>Candidatura ricevuta.</h3>
-        <p>Ti rispondiamo entro 24 ore da <strong>info@archiconsulting.it</strong> per fissare la call di 15 minuti. Controlla anche lo spam, non si sa mai.</p>
-      </div>
-      <div class="form-final error" id="formError">
-        <div class="final-icon">!</div>
-        <h3>Non &egrave; partito.</h3>
-        <p>Capita. Scrivici direttamente a <a href="mailto:info@archiconsulting.it?subject=Candidatura%20call%20gratuita">info@archiconsulting.it</a> con nicchia e situazione del profilo: ti rispondiamo lo stesso entro 24 ore.</p>
-      </div>
+      <p class="errore" id="f-esito" role="status"></p>
     </form>
-
-    <div class="candidatura-meta reveal reveal-d2">
-      <div class="candidatura-meta-item">Risposta in 24h</div>
-      <div class="candidatura-meta-item">Call di 15 minuti</div>
-      <div class="candidatura-meta-item">No vendita forzata</div>
-      <div class="candidatura-meta-item">Max 3 percorsi al mese</div>
-    </div>
-    <p class="cta-direct reveal reveal-d3">Preferisci due parole prima del modulo?
-      <a href="https://www.instagram.com/giacomo_bonci_marketing/" target="_blank" rel="noopener">Scrivimi in direct su Instagram &rarr;</a></p>
   </div>
 </section>
+</main>
 
-<!-- ===== STICKY MOBILE CTA ===== -->
-<a href="#candidatura" class="sticky-cta">Prenota la call gratuita — 15 minuti &rarr;</a>
-
-<!-- ===== FOOTER ===== -->
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a href="#top" class="logo" style="display:inline-block; margin-bottom: 8px;">ARCHICONSULTING<span class="dot">.</span></a>
-        <p class="brand-tagline">Costruiamo il tuo personal brand e lo trasformiamo in clienti. Acceleriamo con l'IA. Affiancamento 1-1 per professionisti che vendono.</p>
-      </div>
-      <div>
-        <h4>Sito</h4>
-        <a href="#servizi">Servizi</a>
-        <a href="#metodo">Il percorso</a>
-        <a href="#risultati">Risultati</a>
-        <a href="#chi-sono">Chi sono</a>
-        <a href="#faq">FAQ</a>
-        <a href="#candidatura">Candidatura</a>
-      </div>
-      <div>
-        <h4>Contatti</h4>
-        <a href="mailto:info@archiconsulting.it">info@archiconsulting.it</a>
-        <a href="https://instagram.com/giacomo_bonci_marketing" target="_blank" rel="noopener">Instagram</a>
-        <a href="#candidatura">Candidati</a>
-      </div>
-      <div>
-        <h4>Legale</h4>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="cookie.html">Cookie Policy</a>
-        <a href="termini.html">Termini e Condizioni</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>&copy; <span id="year"></span> Archiconsulting &middot; Giacomo Bonci &middot; CF BNCGCM93S09D786L &middot; P.IVA 02373060512</div>
-      <div>Made in Italy</div>
-    </div>
-  </div>
+<footer class="piede">
+  <p class="piede-nome">Giacomo Bonci · ArchiConsulting</p>
+  <p class="piede-legale">P.IVA 02373060512 · <a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a> · <a href="termini.html">Termini</a></p>
 </footer>
 
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
+<div class="barra-telefono" id="barra-telefono"><a class="bottone bottone-largo" href="#prenota" data-cta>Prenota la call gratuita</a></div>
 
-  const nav = document.getElementById('topnav');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) nav.classList.add('scrolled');
-    else nav.classList.remove('scrolled');
-  });
-
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-      document.querySelector('.nav-links').classList.remove('open');
-    });
-  });
-
-  /* ===== REVEAL ===== */
-  function showAllReveals() {
-    document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
-    document.body.classList.remove('js-reveal-on');
-  }
-  if ('IntersectionObserver' in window) {
-    try {
-      document.body.classList.add('js-reveal-on');
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.05, rootMargin: '0px 0px 200px 0px' }
-      );
-      document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
-    } catch (e) {
-      showAllReveals();
-    }
-  }
-  setTimeout(showAllReveals, 1500);
-
-  /* ===== STICKY CTA (nascosto quando il form è in vista) ===== */
-  const stickyCta = document.querySelector('.sticky-cta');
-  const ctaSection = document.getElementById('candidatura');
-  const stickyObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(entry => {
-        stickyCta.style.display = entry.isIntersecting ? 'none' : '';
-      });
-    },
-    { threshold: 0.15 }
-  );
-  stickyObserver.observe(ctaSection);
-
-  /* ===== FORM MULTI-STEP ===== */
-  const TOTAL_STEPS = 4;
-  const formState = { avviato: null, daQuanto: null, servizio: null };
-
-  function showStep(n) {
-    document.querySelectorAll('.form-step').forEach(s => {
-      s.classList.toggle('active', s.dataset.step === String(n));
-    });
-    document.getElementById('progressLabel').textContent = 'Passo ' + n + ' di ' + TOTAL_STEPS;
-    document.getElementById('progressFill').style.width = Math.round(n / TOTAL_STEPS * 100) + '%';
-    hideErrors();
-  }
-  function hideErrors() {
-    document.querySelectorAll('.form-error-msg').forEach(e => e.classList.remove('show'));
-  }
-  function showError(step) {
-    document.getElementById('err-' + step).classList.add('show');
-  }
-
-  function nextStep(from) {
-    hideErrors();
-    if (from === 1) {
-      if (!document.getElementById('nicchia').value.trim()) { showError(1); return; }
-      showStep(2);
-    } else if (from === 2) {
-      if (!formState.avviato) { showError(2); return; }
-      if (formState.avviato === 'Sì' && !formState.daQuanto) { showError(2); return; }
-      showStep(3);
-    } else if (from === 3) {
-      if (!formState.servizio) { showError(3); return; }
-      showStep(4);
-    }
-  }
-  function prevStep(from) {
-    showStep(from - 1);
-  }
-
-  function pickAvviato(btn) {
-    formState.avviato = btn.dataset.value;
-    document.querySelectorAll('#avviatoRow .choice').forEach(b => b.classList.toggle('selected', b === btn));
-    const blk = document.getElementById('daQuantoBlock');
-    if (formState.avviato === 'Sì') {
-      blk.style.display = '';
-    } else {
-      blk.style.display = 'none';
-      formState.daQuanto = null;
-      document.querySelectorAll('#daQuantoRow .choice').forEach(b => b.classList.remove('selected'));
-    }
-    hideErrors();
-  }
-  function pickDaQuanto(btn) {
-    formState.daQuanto = btn.dataset.value;
-    document.querySelectorAll('#daQuantoRow .choice').forEach(b => b.classList.toggle('selected', b === btn));
-    hideErrors();
-  }
-  function pickServizio(btn) {
-    formState.servizio = btn.dataset.value;
-    document.querySelectorAll('#servizioRow .choice').forEach(b => b.classList.toggle('selected', b === btn));
-    hideErrors();
-  }
-
-  document.getElementById('candidaturaForm').addEventListener('submit', async function (e) {
-    e.preventDefault();
-    hideErrors();
-
-    const nome = document.getElementById('nome').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-    if (!nome || !emailOk) { showError(4); return; }
-
-    // honeypot: se compilato, è un bot → fingiamo successo
-    if (document.getElementById('honeyField').value) {
-      finishForm(true);
-      return;
-    }
-
-    const btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.innerHTML = 'Invio in corso…';
-
-    const payload = {
-      _subject: 'Nuova candidatura dal sito — ' + nome,
-      _template: 'table',
-      _captcha: 'false',
-      nome: nome,
-      email: email,
-      nicchia: document.getElementById('nicchia').value.trim(),
-      'profilo avviato': formState.avviato || '',
-      'da quanto': formState.daQuanto || '(profilo non avviato)',
-      'servizio di interesse': formState.servizio || '—',
-      instagram: document.getElementById('instagram').value.trim() || '—',
-      messaggio: document.getElementById('messaggio').value.trim() || '—'
-    };
-
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/info@archiconsulting.it', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json().catch(() => ({}));
-      finishForm(res.ok && String(data.success) !== 'false');
-    } catch (err) {
-      finishForm(false);
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = 'Invia la candidatura <span class="arrow">→</span>';
-    }
-  });
-
-  function finishForm(ok) {
-    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
-    document.getElementById('formProgress').style.display = 'none';
-    document.getElementById(ok ? 'formSuccess' : 'formError').classList.add('show');
-    document.getElementById('candidaturaForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  /* preselezione servizio dalle landing dedicate (?servizio=Nome) */
-  try {
-    const qsServizio = new URLSearchParams(location.search).get('servizio');
-    if (qsServizio) {
-      const qb = document.querySelector('#servizioRow .choice[data-value="' + qsServizio + '"]');
-      if (qb) pickServizio(qb);
-    }
-  } catch (e) {}
-</script>
-
-<script>
-/* ===== WOW UPGRADE 03/07/2026 ===== */
-(function () {
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // apertura orchestrata: stato nascosto solo per un attimo prima del primo paint,
-  // poi la transizione porta tutto allo stato finale (che è il default: fail-safe)
-  document.body.classList.add('loaded');
-  if (!reduced) {
-    document.body.classList.add('preload');
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { document.body.classList.remove('preload'); });
-    });
-    // rete di sicurezza: comunque visibile entro mezzo secondo
-    setTimeout(function () { document.body.classList.remove('preload'); }, 500);
-  }
-
-  // barra di avanzamento
-  var bar = document.createElement('div');
-  bar.id = 'scrollProgress';
-  document.body.appendChild(bar);
-  window.addEventListener('scroll', function () {
-    var h = document.documentElement;
-    var p = h.scrollTop / (h.scrollHeight - h.clientHeight);
-    bar.style.width = (p * 100) + '%';
-  }, { passive: true });
-
-  // faro dorato sulle card servizi
-  document.querySelectorAll('.service-card').forEach(function (card) {
-    card.addEventListener('mousemove', function (e) {
-      var r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-
-  // ===== numeri che contano da soli (stats band) =====
-  var counters = document.querySelectorAll('.stat-n[data-count]');
-  if (counters.length && 'IntersectionObserver' in window && !reduced) {
-    var cObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        cObs.unobserve(en.target);
-        var target = parseInt(en.target.dataset.count, 10);
-        var suffix = en.target.dataset.suffix || '';
-        var t0 = null;
-        function tick(ts) {
-          if (!t0) t0 = ts;
-          var p = Math.min((ts - t0) / 1200, 1);
-          en.target.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
-          if (p < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      });
-    }, { threshold: 0.5 });
-    counters.forEach(function (c) { cObs.observe(c); });
-  }
-
-  // ===== sticky CTA anche su desktop, dopo l'hero =====
-  var sc = document.querySelector('.sticky-cta');
-  if (sc) {
-    window.addEventListener('scroll', function () {
-      sc.classList.toggle('on', window.scrollY > window.innerHeight * 0.9);
-    }, { passive: true });
-  }
-
-})();
-</script>
-
+<script src="sito.js" defer></script>
 </body>
 </html>
