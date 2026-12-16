@@ -94,6 +94,7 @@
     if ($('#f-miele').value) { fatto(); return; }
     var btn = $('#f-invia');
     btn.disabled = true; btn.textContent = 'Invio in corso…';
+    var lento = setTimeout(function () { out.textContent = 'Sto inviando la richiesta. Può volerci anche un minuto, lascia aperta la pagina.'; }, 4000);
     var dati = {
       _subject: 'Richiesta call dal sito: ' + nome.value.trim(),
       _template: 'table', _captcha: 'false',
@@ -107,11 +108,11 @@
       pagina: location.href
     };
     fetch('https://formsubmit.co/ajax/info@archiconsulting.it', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(dati)
+      method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(dati)
     }).then(function (r) { return r.json().then(function (j) { return r.ok && String(j.success) !== 'false'; }, function () { return r.ok; }); })
       .catch(function () { return false; })
       .then(function (ok) {
-        btn.disabled = false; btn.textContent = 'Prenota la call gratuita';
+        clearTimeout(lento); out.textContent = ''; btn.disabled = false; btn.textContent = 'Prenota la call gratuita';
         if (ok) { fatto(); if (window.fbq) fbq('track', 'Lead'); }
         else { out.textContent = 'Non è partito. Riprova tra un attimo, oppure scrivici a info@archiconsulting.it.'; }
       });
