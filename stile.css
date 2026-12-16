@@ -337,3 +337,9 @@ body.cookie-aperto .barra-telefono { display: none !important; }
   .barra-telefono { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--grafite); transform: translateY(110%); transition: transform .25s ease; }
   .barra-telefono.su { transform: none; }
 }
+
+/* prefisso del paese accanto al numero (16/12) */
+.tel-riga { display: grid; grid-template-columns: 7.2em 1fr; gap: 8px; }
+.tel-riga select { font: inherit; font-size: 18px; min-height: 54px; min-width: 0; padding: 0 8px; border: 2px solid #9AA0A8; border-radius: 0; background: #fff; color: var(--inchiostro); text-overflow: ellipsis; }
+.tel-riga select:focus { border-color: var(--inchiostro); outline: none; }
+.tel-riga input { min-width: 0; }
